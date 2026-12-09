@@ -1,0 +1,79 @@
+<circuit version="1.1.0-SR1" rev="2005" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="0" >
+
+<item itemtype="Hd44780" CircId="Hd44780-1" mainComp="false" Show_id="true" Show_Val="false" Pos="-148,-764" rotation="0" hflip="1" vflip="1" label="Hd44780-1" idLabPos="70,-82" labelrot="0" valLabPos="-16,20" valLabRot="0" Rows="2" Cols="16" />
+
+<item itemtype="Hd44780" CircId="Hd44780-2" mainComp="false" Show_id="true" Show_Val="false" Pos="-148,-764" rotation="0" hflip="1" vflip="1" label="Hd44780-2" idLabPos="70,-82" labelrot="0" valLabPos="-16,20" valLabRot="0" Rows="2" Cols="16" />
+
+<item itemtype="Hd44780" CircId="Hd44780-3" mainComp="false" Show_id="true" Show_Val="false" Pos="-12,-180" rotation="0" hflip="1" vflip="1" label="Hd44780-3" idLabPos="70,-82" labelrot="0" valLabPos="-16,20" valLabRot="0" Rows="2" Cols="16" />
+
+<item itemtype="KeyPad" CircId="KeyPad-4" mainComp="false" Show_id="false" Show_Val="false" Pos="-328,-144" rotation="0" hflip="1" vflip="1" label="KeyPad-4" idLabPos="-8,-16" labelrot="0" valLabPos="-16,20" valLabRot="0" Rows="4" Cols="3" Key_Labels="123456789*0#" />
+
+<item itemtype="MCU" CircId="mega88-5" mainComp="false" Show_id="true" Show_Val="false" Pos="-180,-144" rotation="0" hflip="1" vflip="1" label="mega88-5" idLabPos="0,-20" labelrot="0" valLabPos="-16,20" valLabRot="0" Frequency="16 MHz" Auto_Load="false" saveEepr="true" Logic_Symbol="false" Rst_enabled="false" Ext_Osc="false" Wdt_enabled="false" Clk_Out="false" MainMcu="true" SerialMon="-1" />
+
+<item itemtype="Push" CircId="Push-9" mainComp="false" Show_id="false" Show_Val="false" Pos="8,-32" rotation="0" hflip="1" vflip="1" label="Push-9" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Norm_Close="false" Poles="1" />
+
+<item itemtype="Ground" CircId="Ground-10" mainComp="false" Show_id="false" Show_Val="false" Pos="44,148" rotation="0" hflip="1" vflip="1" label="Ground-10" idLabPos="-16,8" labelrot="0" valLabPos="-16,20" valLabRot="0" />
+
+<item itemtype="Resistor" CircId="Resistor-11" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="-40,-32" rotation="0" hflip="1" vflip="1" label="Resistor-11" idLabPos="-16,-24" labelrot="0" valLabPos="-16,6" valLabRot="0" Resistance="100 Ω" />
+
+<item itemtype="Resistor" CircId="Resistor-12" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="-40,8" rotation="0" hflip="1" vflip="1" label="Resistor-12" idLabPos="-16,-24" labelrot="0" valLabPos="-16,6" valLabRot="0" Resistance="100 Ω" />
+
+<item itemtype="Push" CircId="Push-13" mainComp="false" Show_id="false" Show_Val="false" Pos="8,8" rotation="0" hflip="1" vflip="1" label="Push-13" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Norm_Close="false" Poles="1" />
+
+<item itemtype="Resistor" CircId="Resistor-14" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="-40,44" rotation="0" hflip="1" vflip="1" label="Resistor-14" idLabPos="-16,-24" labelrot="0" valLabPos="-16,6" valLabRot="0" Resistance="100 Ω" />
+
+<item itemtype="Push" CircId="Push-15" mainComp="false" Show_id="false" Show_Val="false" Pos="8,44" rotation="0" hflip="1" vflip="1" label="Push-15" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Norm_Close="false" Poles="1" />
+
+<item itemtype="Resistor" CircId="Resistor-16" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="-40,80" rotation="0" hflip="1" vflip="1" label="Resistor-16" idLabPos="-16,-24" labelrot="0" valLabPos="-16,6" valLabRot="0" Resistance="100 Ω" />
+
+<item itemtype="Push" CircId="Push-17" mainComp="false" Show_id="false" Show_Val="false" Pos="8,80" rotation="0" hflip="1" vflip="1" label="Push-17" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Norm_Close="false" Poles="1" />
+
+<item itemtype="Resistor" CircId="Resistor-18" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="-40,116" rotation="0" hflip="1" vflip="1" label="Resistor-18" idLabPos="-16,-24" labelrot="0" valLabPos="-16,6" valLabRot="0" Resistance="100 Ω" />
+
+<item itemtype="Push" CircId="Push-19" mainComp="false" Show_id="false" Show_Val="false" Pos="8,116" rotation="0" hflip="1" vflip="1" label="Push-19" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Norm_Close="false" Poles="1" />
+
+<item itemtype="Node" CircId="Node-20" mainComp="false" Pos="44,8" />
+
+<item itemtype="Node" CircId="Node-21" mainComp="false" Pos="44,44" />
+
+<item itemtype="Node" CircId="Node-22" mainComp="false" Pos="44,80" />
+
+<item itemtype="Node" CircId="Node-23" mainComp="false" Pos="44,116" />
+
+<item itemtype="Connector" uid="Connector-1" startpinid="Resistor-11-rPin" endpinid="Push-9-pinP0" pointList="-24,-32,-8,-32" />
+
+<item itemtype="Connector" uid="Connector-2" startpinid="Resistor-12-rPin" endpinid="Push-13-pinP0" pointList="-24,8,-8,8" />
+
+<item itemtype="Connector" uid="Connector-3" startpinid="Resistor-14-rPin" endpinid="Push-15-pinP0" pointList="-24,44,-8,44" />
+
+<item itemtype="Connector" uid="Connector-4" startpinid="Resistor-16-rPin" endpinid="Push-17-pinP0" pointList="-24,80,-8,80" />
+
+<item itemtype="Connector" uid="Connector-5" startpinid="Resistor-18-rPin" endpinid="Push-19-pinP0" pointList="-24,116,-8,116" />
+
+<item itemtype="Connector" uid="Connector-7" startpinid="Push-13-switch0pinN" endpinid="Node-20-1" pointList="24,8,44,8" />
+
+<item itemtype="Connector" uid="Connector-9" startpinid="Node-20-2" endpinid="Push-9-switch0pinN" pointList="44,8,44,-32,24,-32" />
+
+<item itemtype="Connector" uid="Connector-10" startpinid="Push-15-switch0pinN" endpinid="Node-21-1" pointList="24,44,44,44" />
+
+<item itemtype="Connector" uid="Connector-12" startpinid="Node-21-2" endpinid="Node-20-0" pointList="44,44,44,8" />
+
+<item itemtype="Connector" uid="Connector-13" startpinid="Push-17-switch0pinN" endpinid="Node-22-1" pointList="24,80,44,80" />
+
+<item itemtype="Connector" uid="Connector-15" startpinid="Node-22-2" endpinid="Node-21-0" pointList="44,80,44,44" />
+
+<item itemtype="Connector" uid="Connector-16" startpinid="Push-19-switch0pinN" endpinid="Node-23-1" pointList="24,116,44,116" />
+
+<item itemtype="Connector" uid="Connector-17" startpinid="Ground-10-Gnd" endpinid="Node-23-0" pointList="44,132,44,116" />
+
+<item itemtype="Connector" uid="Connector-18" startpinid="Node-23-2" endpinid="Node-22-0" pointList="44,116,44,80" />
+
+<item itemtype="Connector" uid="Connector-19" startpinid="Hd44780-3-dataPin3" endpinid="mega88-5-PORTC0" pointList="52,-172,52,-96,-140,-96" />
+
+<item itemtype="Connector" uid="Connector-20" startpinid="Hd44780-3-dataPin4" endpinid="mega88-5-PORTC1" pointList="60,-172,60,-104,-140,-104" />
+
+<item itemtype="Connector" uid="Connector-21" startpinid="Hd44780-3-dataPin5" endpinid="mega88-5-PORTC2" pointList="68,-172,68,-112,-140,-112" />
+
+<item itemtype="Connector" uid="Connector-22" startpinid="Hd44780-3-dataPin7" endpinid="mega88-5-PORTC3" pointList="84,-172,84,-120,-140,-120" />
+
+</circuit>

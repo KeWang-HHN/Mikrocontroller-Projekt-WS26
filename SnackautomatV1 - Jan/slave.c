@@ -1,0 +1,141 @@
+/*
+ * slave.c
+ *
+ * Created: 06.12.2026 19:04:29
+ *  Author: kevin
+ */ 
+
+#ifndef F_CPU					// optional definieren
+#define F_CPU 18432000UL		// MiniMEXLE mit 18.432 MHz Quarz, statt 12288000UL
+#endif
+
+#include <avr/io.h>
+#include <avr/interrupt.h>
+#include <util/delay.h>
+#include <string.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include "lcd_lib_de.h"
+
+#define BUFF_SIZE 16
+
+int COMMAND_NR = 0;
+
+volatile char rx_buffer[BUFF_SIZE];
+volatile uint8_t rx_index = 0;
+volatile uint8_t msg_ready = 0;
+void initDisplay();
+void DisplayIdle();
+void DisplayShowProductPrice(uint16_t ProductPrice);
+void DisplayShowCash(uint16_t RemaningAmount);
+
+void showProduct();
+int readInput();
+
+
+static void SPI_slaveInit(void){
+	DDRB |= (1 << PB4);		//MISO PB4
+	DDRB &= ~((1 << PB2) | (1 << PB3) | (1 << PB5));	//SS PB2, MOSI PB3,SCK PB5
+	
+	SPCR = (1 << SPE) | (1 << SPIE);	// SPI aktivieren und Interrupt bei fertigem Byte (SPIE) freigeben
+}
+
+ISR(SPI_STC_vect){
+	char received = (char)SPDR;
+	if(rx_index < (BUFF_SIZE - 1)){
+		rx_buffer [rx_index++] = received;
+		
+		if(received == '\0'){
+			msg_ready = 1;
+			rx_index = 0;
+		}
+	}
+	else
+	{
+		rx_buffer[BUFF_SIZE - 1] = '\0';
+		msg_ready = 1;
+		rx_index = 0;
+	}
+}
+
+int main(void){
+	char text[BUFF_SIZE];
+	SPI_slaveInit();
+	sei();		//globale Interrupts aktivieren
+	initDisplay();
+	while(1)
+	{
+		if(msg_ready)
+		{
+			cli();
+			strcpy(text,(const char*)rx_buffer);
+			msg_ready = 0;
+			sei();
+			COMMAND_NR = atoi(text);
+			switch (COMMAND_NR)
+			{
+				case (1):
+					DisplayIdle();
+					break;
+				
+				case (2):
+					showProduct();
+					break;
+				
+				case (3):
+					
+			}
+		}
+	}
+}
+
+void initDisplay()
+{
+	lcd_init();
+	
+	lcd_gotoxy(0,0);
+	lcd_putstr("- SPI test -");
+	_delay_us(2000);
+}
+
+void DisplayIdle(){
+	lcd_gotoxy(0,0);					// Cursor auf 1. Zeile, 1. Zeichen
+	lcd_putstr("=====Produkt====");		// Ausgabe Festtext: 16 Zeichen
+	
+	lcd_gotoxy(1,0);					// Cursor auf 2. Zeile, 1. Zeichen
+	lcd_putstr("=====Auswahl====");		// Ausgabe Festtext: 16 Zeichen
+}
+
+void DisplayShowProductPrice(uint16_t ProductPrice){
+	uint16_t euro = ProductPrice / 100;					// Preis des Produkts aus Cent in Euro umrechnen
+	uint16_t cents = ProductPrice % 100;				// Preis des Produkts aus Cent in Cent berechnen
+	char buffer[16];									// Definieren eines Char arrays mit 16 stellen
+	sprintf(buffer, "Preis: %d,%.2f", euro,cents);	// %d -> Betrag in Euro %02d -> Betrag in Cent in format 5cent -> 05
+	
+	lcd_clearDisplay();
+	lcd_gotoxy(0,0);					// Cursor auf 1. Zeile, 1. Zeichen
+	lcd_putstr(buffer);					// Ausgabe Festtext: 16 Zeichen
+}
+
+void DisplayShowCash(uint16_t RemaningAmount){
+	uint16_t euro = RemaningAmount / 100;
+	uint16_t cents = RemaningAmount % 100;
+	
+	char buffer[16];									// Definieren eines Char arrays mit 16 stellen
+	
+	sprintf(buffer, "Restbetrag: %d,02f", euro,cents);	// %d -> Betrag in Euro %02d -> Betrag in Cent in format 5cent -> 05
+	lcd_clearline(1);
+	lcd_gotoxy(1,0);					// Cursor auf 2. Zeile, 1. Zeichen
+	lcd_putstr(buffer);					// Ausgabe Festtext: 16 Zeichen
+}
+
+void showProduct()
+{
+	int ProductNR = readInput();
+	;
+}
+
+int readInput()
+{
+	
+}
