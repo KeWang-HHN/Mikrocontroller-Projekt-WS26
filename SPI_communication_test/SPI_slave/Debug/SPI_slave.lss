@@ -1,0 +1,677 @@
+
+SPI_slave.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .data         0000003c  00800100  000003d4  00000468  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  1 .text         000003d4  00000000  00000000  00000094  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .bss          00000012  0080013c  0080013c  000004a4  2**0
+                  ALLOC
+  3 .comment      00000030  00000000  00000000  000004a4  2**0
+                  CONTENTS, READONLY
+  4 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  000004d4  2**2
+                  CONTENTS, READONLY
+  5 .debug_aranges 00000088  00000000  00000000  00000510  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  6 .debug_info   0000128e  00000000  00000000  00000598  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  7 .debug_abbrev 000007cb  00000000  00000000  00001826  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  8 .debug_line   0000069c  00000000  00000000  00001ff1  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  9 .debug_frame  00000144  00000000  00000000  00002690  2**2
+                  CONTENTS, READONLY, DEBUGGING
+ 10 .debug_str    000004d0  00000000  00000000  000027d4  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 11 .debug_loc    00000969  00000000  00000000  00002ca4  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 12 .debug_ranges 00000078  00000000  00000000  0000360d  2**0
+                  CONTENTS, READONLY, DEBUGGING
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+   0:	19 c0       	rjmp	.+50     	; 0x34 <__ctors_end>
+   2:	33 c0       	rjmp	.+102    	; 0x6a <__bad_interrupt>
+   4:	32 c0       	rjmp	.+100    	; 0x6a <__bad_interrupt>
+   6:	31 c0       	rjmp	.+98     	; 0x6a <__bad_interrupt>
+   8:	30 c0       	rjmp	.+96     	; 0x6a <__bad_interrupt>
+   a:	2f c0       	rjmp	.+94     	; 0x6a <__bad_interrupt>
+   c:	2e c0       	rjmp	.+92     	; 0x6a <__bad_interrupt>
+   e:	2d c0       	rjmp	.+90     	; 0x6a <__bad_interrupt>
+  10:	2c c0       	rjmp	.+88     	; 0x6a <__bad_interrupt>
+  12:	2b c0       	rjmp	.+86     	; 0x6a <__bad_interrupt>
+  14:	2a c0       	rjmp	.+84     	; 0x6a <__bad_interrupt>
+  16:	29 c0       	rjmp	.+82     	; 0x6a <__bad_interrupt>
+  18:	28 c0       	rjmp	.+80     	; 0x6a <__bad_interrupt>
+  1a:	27 c0       	rjmp	.+78     	; 0x6a <__bad_interrupt>
+  1c:	26 c0       	rjmp	.+76     	; 0x6a <__bad_interrupt>
+  1e:	25 c0       	rjmp	.+74     	; 0x6a <__bad_interrupt>
+  20:	24 c0       	rjmp	.+72     	; 0x6a <__bad_interrupt>
+  22:	04 c1       	rjmp	.+520    	; 0x22c <__vector_17>
+  24:	22 c0       	rjmp	.+68     	; 0x6a <__bad_interrupt>
+  26:	21 c0       	rjmp	.+66     	; 0x6a <__bad_interrupt>
+  28:	20 c0       	rjmp	.+64     	; 0x6a <__bad_interrupt>
+  2a:	1f c0       	rjmp	.+62     	; 0x6a <__bad_interrupt>
+  2c:	1e c0       	rjmp	.+60     	; 0x6a <__bad_interrupt>
+  2e:	1d c0       	rjmp	.+58     	; 0x6a <__bad_interrupt>
+  30:	1c c0       	rjmp	.+56     	; 0x6a <__bad_interrupt>
+  32:	1b c0       	rjmp	.+54     	; 0x6a <__bad_interrupt>
+
+00000034 <__ctors_end>:
+  34:	11 24       	eor	r1, r1
+  36:	1f be       	out	0x3f, r1	; 63
+  38:	cf ef       	ldi	r28, 0xFF	; 255
+  3a:	d4 e0       	ldi	r29, 0x04	; 4
+  3c:	de bf       	out	0x3e, r29	; 62
+  3e:	cd bf       	out	0x3d, r28	; 61
+
+00000040 <__do_copy_data>:
+  40:	11 e0       	ldi	r17, 0x01	; 1
+  42:	a0 e0       	ldi	r26, 0x00	; 0
+  44:	b1 e0       	ldi	r27, 0x01	; 1
+  46:	e4 ed       	ldi	r30, 0xD4	; 212
+  48:	f3 e0       	ldi	r31, 0x03	; 3
+  4a:	02 c0       	rjmp	.+4      	; 0x50 <__do_copy_data+0x10>
+  4c:	05 90       	lpm	r0, Z+
+  4e:	0d 92       	st	X+, r0
+  50:	ac 33       	cpi	r26, 0x3C	; 60
+  52:	b1 07       	cpc	r27, r17
+  54:	d9 f7       	brne	.-10     	; 0x4c <__do_copy_data+0xc>
+
+00000056 <__do_clear_bss>:
+  56:	21 e0       	ldi	r18, 0x01	; 1
+  58:	ac e3       	ldi	r26, 0x3C	; 60
+  5a:	b1 e0       	ldi	r27, 0x01	; 1
+  5c:	01 c0       	rjmp	.+2      	; 0x60 <.do_clear_bss_start>
+
+0000005e <.do_clear_bss_loop>:
+  5e:	1d 92       	st	X+, r1
+
+00000060 <.do_clear_bss_start>:
+  60:	ae 34       	cpi	r26, 0x4E	; 78
+  62:	b2 07       	cpc	r27, r18
+  64:	e1 f7       	brne	.-8      	; 0x5e <.do_clear_bss_loop>
+  66:	33 d1       	rcall	.+614    	; 0x2ce <main>
+  68:	b3 c1       	rjmp	.+870    	; 0x3d0 <_exit>
+
+0000006a <__bad_interrupt>:
+  6a:	ca cf       	rjmp	.-108    	; 0x0 <__vectors>
+
+0000006c <SPI_slaveInit>:
+
+void lcd_displayMessage(char* string, unsigned char line, unsigned char pos)
+{
+	lcd_gotoxy(line,pos);				// Cursor positionieren
+	lcd_putstr(string  );				// String ausgeben
+}
+  6c:	84 b1       	in	r24, 0x04	; 4
+  6e:	80 61       	ori	r24, 0x10	; 16
+  70:	84 b9       	out	0x04, r24	; 4
+  72:	84 b1       	in	r24, 0x04	; 4
+  74:	83 7d       	andi	r24, 0xD3	; 211
+  76:	84 b9       	out	0x04, r24	; 4
+  78:	80 ec       	ldi	r24, 0xC0	; 192
+  7a:	8c bd       	out	0x2c, r24	; 44
+  7c:	08 95       	ret
+
+0000007e <lcd_enable>:
+  7e:	4b b1       	in	r20, 0x0b	; 11
+  80:	81 e0       	ldi	r24, 0x01	; 1
+  82:	90 e0       	ldi	r25, 0x00	; 0
+  84:	9c 01       	movw	r18, r24
+  86:	00 90 00 01 	lds	r0, 0x0100	; 0x800100 <__DATA_REGION_ORIGIN__>
+  8a:	02 c0       	rjmp	.+4      	; 0x90 <lcd_enable+0x12>
+  8c:	22 0f       	add	r18, r18
+  8e:	33 1f       	adc	r19, r19
+  90:	0a 94       	dec	r0
+  92:	e2 f7       	brpl	.-8      	; 0x8c <lcd_enable+0xe>
+  94:	24 2b       	or	r18, r20
+  96:	2b b9       	out	0x0b, r18	; 11
+  98:	2c e0       	ldi	r18, 0x0C	; 12
+  9a:	2a 95       	dec	r18
+  9c:	f1 f7       	brne	.-4      	; 0x9a <lcd_enable+0x1c>
+  9e:	00 00       	nop
+  a0:	2b b1       	in	r18, 0x0b	; 11
+  a2:	00 90 00 01 	lds	r0, 0x0100	; 0x800100 <__DATA_REGION_ORIGIN__>
+  a6:	02 c0       	rjmp	.+4      	; 0xac <lcd_enable+0x2e>
+  a8:	88 0f       	add	r24, r24
+  aa:	99 1f       	adc	r25, r25
+  ac:	0a 94       	dec	r0
+  ae:	e2 f7       	brpl	.-8      	; 0xa8 <lcd_enable+0x2a>
+  b0:	80 95       	com	r24
+  b2:	82 23       	and	r24, r18
+  b4:	8b b9       	out	0x0b, r24	; 11
+  b6:	08 95       	ret
+
+000000b8 <lcd_select>:
+  b8:	80 93 00 01 	sts	0x0100, r24	; 0x800100 <__DATA_REGION_ORIGIN__>
+  bc:	08 95       	ret
+
+000000be <lcd_write>:
+  be:	cf 93       	push	r28
+  c0:	c8 2f       	mov	r28, r24
+  c2:	28 2f       	mov	r18, r24
+  c4:	22 95       	swap	r18
+  c6:	2f 70       	andi	r18, 0x0F	; 15
+  c8:	98 b1       	in	r25, 0x08	; 8
+  ca:	90 7f       	andi	r25, 0xF0	; 240
+  cc:	98 b9       	out	0x08, r25	; 8
+  ce:	88 b1       	in	r24, 0x08	; 8
+  d0:	82 2b       	or	r24, r18
+  d2:	88 b9       	out	0x08, r24	; 8
+  d4:	d4 df       	rcall	.-88     	; 0x7e <lcd_enable>
+  d6:	cf 70       	andi	r28, 0x0F	; 15
+  d8:	88 b1       	in	r24, 0x08	; 8
+  da:	80 7f       	andi	r24, 0xF0	; 240
+  dc:	88 b9       	out	0x08, r24	; 8
+  de:	88 b1       	in	r24, 0x08	; 8
+  e0:	c8 2b       	or	r28, r24
+  e2:	c8 b9       	out	0x08, r28	; 8
+  e4:	cc df       	rcall	.-104    	; 0x7e <lcd_enable>
+  e6:	cf 91       	pop	r28
+  e8:	08 95       	ret
+
+000000ea <lcd_init>:
+  ea:	80 93 00 01 	sts	0x0100, r24	; 0x800100 <__DATA_REGION_ORIGIN__>
+  ee:	f8 94       	cli
+  f0:	97 b1       	in	r25, 0x07	; 7
+  f2:	9f 60       	ori	r25, 0x0F	; 15
+  f4:	97 b9       	out	0x07, r25	; 7
+  f6:	5a b1       	in	r21, 0x0a	; 10
+  f8:	21 e0       	ldi	r18, 0x01	; 1
+  fa:	30 e0       	ldi	r19, 0x00	; 0
+  fc:	b9 01       	movw	r22, r18
+  fe:	02 c0       	rjmp	.+4      	; 0x104 <lcd_init+0x1a>
+ 100:	66 0f       	add	r22, r22
+ 102:	77 1f       	adc	r23, r23
+ 104:	8a 95       	dec	r24
+ 106:	e2 f7       	brpl	.-8      	; 0x100 <lcd_init+0x16>
+ 108:	cb 01       	movw	r24, r22
+ 10a:	85 2b       	or	r24, r21
+ 10c:	80 61       	ori	r24, 0x10	; 16
+ 10e:	8a b9       	out	0x0a, r24	; 10
+ 110:	88 b1       	in	r24, 0x08	; 8
+ 112:	8f 60       	ori	r24, 0x0F	; 15
+ 114:	88 b9       	out	0x08, r24	; 8
+ 116:	8b b1       	in	r24, 0x0b	; 11
+ 118:	8d 76       	andi	r24, 0x6D	; 109
+ 11a:	8b b9       	out	0x0b, r24	; 11
+ 11c:	7f ef       	ldi	r23, 0xFF	; 255
+ 11e:	87 e1       	ldi	r24, 0x17	; 23
+ 120:	93 e0       	ldi	r25, 0x03	; 3
+ 122:	71 50       	subi	r23, 0x01	; 1
+ 124:	80 40       	sbci	r24, 0x00	; 0
+ 126:	90 40       	sbci	r25, 0x00	; 0
+ 128:	e1 f7       	brne	.-8      	; 0x122 <lcd_init+0x38>
+ 12a:	00 c0       	rjmp	.+0      	; 0x12c <lcd_init+0x42>
+ 12c:	00 00       	nop
+ 12e:	88 b1       	in	r24, 0x08	; 8
+ 130:	80 7f       	andi	r24, 0xF0	; 240
+ 132:	88 b9       	out	0x08, r24	; 8
+ 134:	88 b1       	in	r24, 0x08	; 8
+ 136:	83 60       	ori	r24, 0x03	; 3
+ 138:	88 b9       	out	0x08, r24	; 8
+ 13a:	a1 df       	rcall	.-190    	; 0x7e <lcd_enable>
+ 13c:	8f ef       	ldi	r24, 0xFF	; 255
+ 13e:	93 eb       	ldi	r25, 0xB3	; 179
+ 140:	01 97       	sbiw	r24, 0x01	; 1
+ 142:	f1 f7       	brne	.-4      	; 0x140 <lcd_init+0x56>
+ 144:	00 c0       	rjmp	.+0      	; 0x146 <lcd_init+0x5c>
+ 146:	00 00       	nop
+ 148:	9a df       	rcall	.-204    	; 0x7e <lcd_enable>
+ 14a:	8f ef       	ldi	r24, 0xFF	; 255
+ 14c:	93 eb       	ldi	r25, 0xB3	; 179
+ 14e:	01 97       	sbiw	r24, 0x01	; 1
+ 150:	f1 f7       	brne	.-4      	; 0x14e <lcd_init+0x64>
+ 152:	00 c0       	rjmp	.+0      	; 0x154 <lcd_init+0x6a>
+ 154:	00 00       	nop
+ 156:	93 df       	rcall	.-218    	; 0x7e <lcd_enable>
+ 158:	88 b1       	in	r24, 0x08	; 8
+ 15a:	80 7f       	andi	r24, 0xF0	; 240
+ 15c:	88 b9       	out	0x08, r24	; 8
+ 15e:	88 b1       	in	r24, 0x08	; 8
+ 160:	82 60       	ori	r24, 0x02	; 2
+ 162:	88 b9       	out	0x08, r24	; 8
+ 164:	8f ef       	ldi	r24, 0xFF	; 255
+ 166:	95 e3       	ldi	r25, 0x35	; 53
+ 168:	01 97       	sbiw	r24, 0x01	; 1
+ 16a:	f1 f7       	brne	.-4      	; 0x168 <lcd_init+0x7e>
+ 16c:	00 c0       	rjmp	.+0      	; 0x16e <lcd_init+0x84>
+ 16e:	00 00       	nop
+ 170:	86 df       	rcall	.-244    	; 0x7e <lcd_enable>
+ 172:	8d ef       	ldi	r24, 0xFD	; 253
+ 174:	90 e0       	ldi	r25, 0x00	; 0
+ 176:	01 97       	sbiw	r24, 0x01	; 1
+ 178:	f1 f7       	brne	.-4      	; 0x176 <lcd_init+0x8c>
+ 17a:	00 00       	nop
+ 17c:	88 e2       	ldi	r24, 0x28	; 40
+ 17e:	9f df       	rcall	.-194    	; 0xbe <lcd_write>
+ 180:	8d ef       	ldi	r24, 0xFD	; 253
+ 182:	90 e0       	ldi	r25, 0x00	; 0
+ 184:	01 97       	sbiw	r24, 0x01	; 1
+ 186:	f1 f7       	brne	.-4      	; 0x184 <lcd_init+0x9a>
+ 188:	00 00       	nop
+ 18a:	8c e0       	ldi	r24, 0x0C	; 12
+ 18c:	98 df       	rcall	.-208    	; 0xbe <lcd_write>
+ 18e:	8d ef       	ldi	r24, 0xFD	; 253
+ 190:	90 e0       	ldi	r25, 0x00	; 0
+ 192:	01 97       	sbiw	r24, 0x01	; 1
+ 194:	f1 f7       	brne	.-4      	; 0x192 <lcd_init+0xa8>
+ 196:	00 00       	nop
+ 198:	86 e0       	ldi	r24, 0x06	; 6
+ 19a:	91 df       	rcall	.-222    	; 0xbe <lcd_write>
+ 19c:	8d ef       	ldi	r24, 0xFD	; 253
+ 19e:	90 e0       	ldi	r25, 0x00	; 0
+ 1a0:	01 97       	sbiw	r24, 0x01	; 1
+ 1a2:	f1 f7       	brne	.-4      	; 0x1a0 <lcd_init+0xb6>
+ 1a4:	00 00       	nop
+ 1a6:	81 e0       	ldi	r24, 0x01	; 1
+ 1a8:	8a df       	rcall	.-236    	; 0xbe <lcd_write>
+ 1aa:	8f ef       	ldi	r24, 0xFF	; 255
+ 1ac:	95 e3       	ldi	r25, 0x35	; 53
+ 1ae:	01 97       	sbiw	r24, 0x01	; 1
+ 1b0:	f1 f7       	brne	.-4      	; 0x1ae <lcd_init+0xc4>
+ 1b2:	00 c0       	rjmp	.+0      	; 0x1b4 <lcd_init+0xca>
+ 1b4:	00 00       	nop
+ 1b6:	81 e0       	ldi	r24, 0x01	; 1
+ 1b8:	82 df       	rcall	.-252    	; 0xbe <lcd_write>
+ 1ba:	8f ef       	ldi	r24, 0xFF	; 255
+ 1bc:	95 e3       	ldi	r25, 0x35	; 53
+ 1be:	01 97       	sbiw	r24, 0x01	; 1
+ 1c0:	f1 f7       	brne	.-4      	; 0x1be <lcd_init+0xd4>
+ 1c2:	00 c0       	rjmp	.+0      	; 0x1c4 <lcd_init+0xda>
+ 1c4:	00 00       	nop
+ 1c6:	78 94       	sei
+ 1c8:	08 95       	ret
+
+000001ca <lcd_putc>:
+ 1ca:	9b b1       	in	r25, 0x0b	; 11
+ 1cc:	90 61       	ori	r25, 0x10	; 16
+ 1ce:	9b b9       	out	0x0b, r25	; 11
+ 1d0:	76 df       	rcall	.-276    	; 0xbe <lcd_write>
+ 1d2:	8d ef       	ldi	r24, 0xFD	; 253
+ 1d4:	90 e0       	ldi	r25, 0x00	; 0
+ 1d6:	01 97       	sbiw	r24, 0x01	; 1
+ 1d8:	f1 f7       	brne	.-4      	; 0x1d6 <lcd_putc+0xc>
+ 1da:	00 00       	nop
+ 1dc:	08 95       	ret
+
+000001de <lcd_putstr>:
+ 1de:	cf 93       	push	r28
+ 1e0:	df 93       	push	r29
+ 1e2:	ec 01       	movw	r28, r24
+ 1e4:	02 c0       	rjmp	.+4      	; 0x1ea <lcd_putstr+0xc>
+ 1e6:	f1 df       	rcall	.-30     	; 0x1ca <lcd_putc>
+ 1e8:	21 96       	adiw	r28, 0x01	; 1
+ 1ea:	88 81       	ld	r24, Y
+ 1ec:	81 11       	cpse	r24, r1
+ 1ee:	fb cf       	rjmp	.-10     	; 0x1e6 <lcd_putstr+0x8>
+ 1f0:	df 91       	pop	r29
+ 1f2:	cf 91       	pop	r28
+ 1f4:	08 95       	ret
+
+000001f6 <lcd_gotoxy>:
+ 1f6:	88 23       	and	r24, r24
+ 1f8:	11 f0       	breq	.+4      	; 0x1fe <lcd_gotoxy+0x8>
+ 1fa:	80 e4       	ldi	r24, 0x40	; 64
+ 1fc:	01 c0       	rjmp	.+2      	; 0x200 <__EEPROM_REGION_LENGTH__>
+ 1fe:	80 e0       	ldi	r24, 0x00	; 0
+ 200:	9b b1       	in	r25, 0x0b	; 11
+ 202:	9f 7e       	andi	r25, 0xEF	; 239
+ 204:	9b b9       	out	0x0b, r25	; 11
+ 206:	86 0f       	add	r24, r22
+ 208:	80 58       	subi	r24, 0x80	; 128
+ 20a:	59 df       	rcall	.-334    	; 0xbe <lcd_write>
+ 20c:	8d ef       	ldi	r24, 0xFD	; 253
+ 20e:	90 e0       	ldi	r25, 0x00	; 0
+ 210:	01 97       	sbiw	r24, 0x01	; 1
+ 212:	f1 f7       	brne	.-4      	; 0x210 <__EEPROM_REGION_LENGTH__+0x10>
+ 214:	00 00       	nop
+ 216:	08 95       	ret
+
+00000218 <lcd_clearDisplay>:
+ 218:	8b b1       	in	r24, 0x0b	; 11
+ 21a:	8f 7e       	andi	r24, 0xEF	; 239
+ 21c:	8b b9       	out	0x0b, r24	; 11
+ 21e:	81 e0       	ldi	r24, 0x01	; 1
+ 220:	4e df       	rcall	.-356    	; 0xbe <lcd_write>
+ 222:	8c e0       	ldi	r24, 0x0C	; 12
+ 224:	8a 95       	dec	r24
+ 226:	f1 f7       	brne	.-4      	; 0x224 <lcd_clearDisplay+0xc>
+ 228:	00 00       	nop
+ 22a:	08 95       	ret
+
+0000022c <__vector_17>:
+	DDRB &= ~((1 << PB2) | (1 << PB3) | (1 << PB5));	//SS PB2, MOSI PB3,SCK PB5
+	
+	SPCR = (1 << SPE) | (1 << SPIE);	// SPI aktivieren und Interrupt bei fertigem Byte (SPIE) freigeben
+}
+
+ISR(SPI_STC_vect){
+ 22c:	1f 92       	push	r1
+ 22e:	0f 92       	push	r0
+ 230:	0f b6       	in	r0, 0x3f	; 63
+ 232:	0f 92       	push	r0
+ 234:	11 24       	eor	r1, r1
+ 236:	8f 93       	push	r24
+ 238:	9f 93       	push	r25
+ 23a:	ef 93       	push	r30
+ 23c:	ff 93       	push	r31
+	char received = (char)SPDR;
+ 23e:	8e b5       	in	r24, 0x2e	; 46
+	if(rx_index < (BUFF_SIZE - 1)){
+ 240:	90 91 3d 01 	lds	r25, 0x013D	; 0x80013d <rx_index>
+ 244:	9f 30       	cpi	r25, 0x0F	; 15
+ 246:	90 f4       	brcc	.+36     	; 0x26c <__vector_17+0x40>
+		rx_buffer [rx_index++] = received;
+ 248:	e0 91 3d 01 	lds	r30, 0x013D	; 0x80013d <rx_index>
+ 24c:	91 e0       	ldi	r25, 0x01	; 1
+ 24e:	9e 0f       	add	r25, r30
+ 250:	90 93 3d 01 	sts	0x013D, r25	; 0x80013d <rx_index>
+ 254:	f0 e0       	ldi	r31, 0x00	; 0
+ 256:	e2 5c       	subi	r30, 0xC2	; 194
+ 258:	fe 4f       	sbci	r31, 0xFE	; 254
+ 25a:	80 83       	st	Z, r24
+		
+		if(received == '\0'){
+ 25c:	81 11       	cpse	r24, r1
+ 25e:	0d c0       	rjmp	.+26     	; 0x27a <__vector_17+0x4e>
+			msg_ready = 1;
+ 260:	81 e0       	ldi	r24, 0x01	; 1
+ 262:	80 93 3c 01 	sts	0x013C, r24	; 0x80013c <__data_end>
+			rx_index = 0;
+ 266:	10 92 3d 01 	sts	0x013D, r1	; 0x80013d <rx_index>
+ 26a:	07 c0       	rjmp	.+14     	; 0x27a <__vector_17+0x4e>
+		}
+	}
+	else
+	{
+		rx_buffer[BUFF_SIZE - 1] = '\0';
+ 26c:	10 92 4d 01 	sts	0x014D, r1	; 0x80014d <rx_buffer+0xf>
+		msg_ready = 1;
+ 270:	81 e0       	ldi	r24, 0x01	; 1
+ 272:	80 93 3c 01 	sts	0x013C, r24	; 0x80013c <__data_end>
+		rx_index = 0;
+ 276:	10 92 3d 01 	sts	0x013D, r1	; 0x80013d <rx_index>
+	}
+}
+ 27a:	ff 91       	pop	r31
+ 27c:	ef 91       	pop	r30
+ 27e:	9f 91       	pop	r25
+ 280:	8f 91       	pop	r24
+ 282:	0f 90       	pop	r0
+ 284:	0f be       	out	0x3f, r0	; 63
+ 286:	0f 90       	pop	r0
+ 288:	1f 90       	pop	r1
+ 28a:	18 95       	reti
+
+0000028c <initDisplay>:
+	}
+}
+
+void initDisplay()
+{
+	lcd_init(PIN_EN1);
+ 28c:	87 e0       	ldi	r24, 0x07	; 7
+ 28e:	2d df       	rcall	.-422    	; 0xea <lcd_init>
+	lcd_init(PIN_EN2);
+ 290:	81 e0       	ldi	r24, 0x01	; 1
+ 292:	2b df       	rcall	.-426    	; 0xea <lcd_init>
+	
+	lcd_select(PIN_EN1);
+ 294:	87 e0       	ldi	r24, 0x07	; 7
+ 296:	10 df       	rcall	.-480    	; 0xb8 <lcd_select>
+	lcd_gotoxy(0,0);
+ 298:	60 e0       	ldi	r22, 0x00	; 0
+ 29a:	80 e0       	ldi	r24, 0x00	; 0
+ 29c:	ac df       	rcall	.-168    	; 0x1f6 <lcd_gotoxy>
+	lcd_putstr("- SPI test - 1");
+ 29e:	82 e1       	ldi	r24, 0x12	; 18
+ 2a0:	91 e0       	ldi	r25, 0x01	; 1
+ 2a2:	9d df       	rcall	.-198    	; 0x1de <lcd_putstr>
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+ 2a4:	8f ef       	ldi	r24, 0xFF	; 255
+ 2a6:	93 e2       	ldi	r25, 0x23	; 35
+ 2a8:	01 97       	sbiw	r24, 0x01	; 1
+ 2aa:	f1 f7       	brne	.-4      	; 0x2a8 <initDisplay+0x1c>
+ 2ac:	00 c0       	rjmp	.+0      	; 0x2ae <initDisplay+0x22>
+ 2ae:	00 00       	nop
+	_delay_us(2000);
+	
+	lcd_select(PIN_EN2);
+ 2b0:	81 e0       	ldi	r24, 0x01	; 1
+ 2b2:	02 df       	rcall	.-508    	; 0xb8 <lcd_select>
+	lcd_gotoxy(0,0);
+ 2b4:	60 e0       	ldi	r22, 0x00	; 0
+ 2b6:	80 e0       	ldi	r24, 0x00	; 0
+ 2b8:	9e df       	rcall	.-196    	; 0x1f6 <lcd_gotoxy>
+	lcd_putstr("- SPI test - 2");
+ 2ba:	81 e2       	ldi	r24, 0x21	; 33
+ 2bc:	91 e0       	ldi	r25, 0x01	; 1
+ 2be:	8f df       	rcall	.-226    	; 0x1de <lcd_putstr>
+ 2c0:	8f ef       	ldi	r24, 0xFF	; 255
+ 2c2:	93 e2       	ldi	r25, 0x23	; 35
+ 2c4:	01 97       	sbiw	r24, 0x01	; 1
+ 2c6:	f1 f7       	brne	.-4      	; 0x2c4 <initDisplay+0x38>
+ 2c8:	00 c0       	rjmp	.+0      	; 0x2ca <initDisplay+0x3e>
+ 2ca:	00 00       	nop
+ 2cc:	08 95       	ret
+
+000002ce <main>:
+		msg_ready = 1;
+		rx_index = 0;
+	}
+}
+
+int main(void){
+ 2ce:	cf 93       	push	r28
+ 2d0:	df 93       	push	r29
+ 2d2:	cd b7       	in	r28, 0x3d	; 61
+ 2d4:	de b7       	in	r29, 0x3e	; 62
+ 2d6:	60 97       	sbiw	r28, 0x10	; 16
+ 2d8:	0f b6       	in	r0, 0x3f	; 63
+ 2da:	f8 94       	cli
+ 2dc:	de bf       	out	0x3e, r29	; 62
+ 2de:	0f be       	out	0x3f, r0	; 63
+ 2e0:	cd bf       	out	0x3d, r28	; 61
+	char text[BUFF_SIZE];
+	SPI_slaveInit();
+ 2e2:	c4 de       	rcall	.-632    	; 0x6c <SPI_slaveInit>
+	sei();		//globale Interrupts aktivieren
+ 2e4:	78 94       	sei
+	initDisplay();
+ 2e6:	d2 df       	rcall	.-92     	; 0x28c <initDisplay>
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+ 2e8:	2f ef       	ldi	r18, 0xFF	; 255
+ 2ea:	8f e7       	ldi	r24, 0x7F	; 127
+ 2ec:	90 e7       	ldi	r25, 0x70	; 112
+ 2ee:	21 50       	subi	r18, 0x01	; 1
+ 2f0:	80 40       	sbci	r24, 0x00	; 0
+ 2f2:	90 40       	sbci	r25, 0x00	; 0
+ 2f4:	e1 f7       	brne	.-8      	; 0x2ee <main+0x20>
+ 2f6:	00 c0       	rjmp	.+0      	; 0x2f8 <main+0x2a>
+ 2f8:	00 00       	nop
+	_delay_ms(2000);
+	while(1)
+	{
+		//while (PINB & (1 << PB2));	//Warten bis SS auf low ist
+		if(msg_ready)
+ 2fa:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <__data_end>
+ 2fe:	88 23       	and	r24, r24
+ 300:	e1 f3       	breq	.-8      	; 0x2fa <main+0x2c>
+		{
+			cli();
+ 302:	f8 94       	cli
+			strcpy(text,(const char*)rx_buffer);
+ 304:	6e e3       	ldi	r22, 0x3E	; 62
+ 306:	71 e0       	ldi	r23, 0x01	; 1
+ 308:	ce 01       	movw	r24, r28
+ 30a:	01 96       	adiw	r24, 0x01	; 1
+ 30c:	5a d0       	rcall	.+180    	; 0x3c2 <strcpy>
+			msg_ready = 0;
+ 30e:	10 92 3c 01 	sts	0x013C, r1	; 0x80013c <__data_end>
+			sei();
+ 312:	78 94       	sei
+			lcd_select(PIN_EN1);
+ 314:	87 e0       	ldi	r24, 0x07	; 7
+ 316:	d0 de       	rcall	.-608    	; 0xb8 <lcd_select>
+			lcd_clearDisplay();
+ 318:	7f df       	rcall	.-258    	; 0x218 <lcd_clearDisplay>
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+ 31a:	8f ef       	ldi	r24, 0xFF	; 255
+ 31c:	93 e2       	ldi	r25, 0x23	; 35
+ 31e:	01 97       	sbiw	r24, 0x01	; 1
+ 320:	f1 f7       	brne	.-4      	; 0x31e <main+0x50>
+ 322:	00 c0       	rjmp	.+0      	; 0x324 <main+0x56>
+ 324:	00 00       	nop
+			_delay_us(2000);
+			lcd_select(PIN_EN2);
+ 326:	81 e0       	ldi	r24, 0x01	; 1
+ 328:	c7 de       	rcall	.-626    	; 0xb8 <lcd_select>
+			lcd_clearDisplay();
+ 32a:	76 df       	rcall	.-276    	; 0x218 <lcd_clearDisplay>
+ 32c:	8f ef       	ldi	r24, 0xFF	; 255
+ 32e:	93 e2       	ldi	r25, 0x23	; 35
+ 330:	01 97       	sbiw	r24, 0x01	; 1
+ 332:	f1 f7       	brne	.-4      	; 0x330 <main+0x62>
+ 334:	00 c0       	rjmp	.+0      	; 0x336 <main+0x68>
+ 336:	00 00       	nop
+			_delay_us(2000);
+			lcd_select(PIN_EN1);
+ 338:	87 e0       	ldi	r24, 0x07	; 7
+ 33a:	be de       	rcall	.-644    	; 0xb8 <lcd_select>
+			lcd_gotoxy(1,0);
+ 33c:	60 e0       	ldi	r22, 0x00	; 0
+ 33e:	81 e0       	ldi	r24, 0x01	; 1
+ 340:	5a df       	rcall	.-332    	; 0x1f6 <lcd_gotoxy>
+			lcd_putstr(text);
+ 342:	ce 01       	movw	r24, r28
+ 344:	01 96       	adiw	r24, 0x01	; 1
+ 346:	4b df       	rcall	.-362    	; 0x1de <lcd_putstr>
+ 348:	8f ef       	ldi	r24, 0xFF	; 255
+ 34a:	93 e2       	ldi	r25, 0x23	; 35
+ 34c:	01 97       	sbiw	r24, 0x01	; 1
+ 34e:	f1 f7       	brne	.-4      	; 0x34c <main+0x7e>
+ 350:	00 c0       	rjmp	.+0      	; 0x352 <main+0x84>
+ 352:	00 00       	nop
+			_delay_us(2000);
+			lcd_select(PIN_EN2);
+ 354:	81 e0       	ldi	r24, 0x01	; 1
+ 356:	b0 de       	rcall	.-672    	; 0xb8 <lcd_select>
+			lcd_gotoxy(1,0);
+ 358:	60 e0       	ldi	r22, 0x00	; 0
+ 35a:	81 e0       	ldi	r24, 0x01	; 1
+ 35c:	4c df       	rcall	.-360    	; 0x1f6 <lcd_gotoxy>
+			lcd_putstr(text);
+ 35e:	ce 01       	movw	r24, r28
+ 360:	01 96       	adiw	r24, 0x01	; 1
+ 362:	3d df       	rcall	.-390    	; 0x1de <lcd_putstr>
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+ 364:	9f ef       	ldi	r25, 0xFF	; 255
+ 366:	2f e3       	ldi	r18, 0x3F	; 63
+ 368:	88 e3       	ldi	r24, 0x38	; 56
+ 36a:	91 50       	subi	r25, 0x01	; 1
+ 36c:	20 40       	sbci	r18, 0x00	; 0
+ 36e:	80 40       	sbci	r24, 0x00	; 0
+ 370:	e1 f7       	brne	.-8      	; 0x36a <main+0x9c>
+ 372:	00 c0       	rjmp	.+0      	; 0x374 <main+0xa6>
+ 374:	00 00       	nop
+			_delay_ms(1000);
+			lcd_select(PIN_EN1);
+ 376:	87 e0       	ldi	r24, 0x07	; 7
+ 378:	9f de       	rcall	.-706    	; 0xb8 <lcd_select>
+			lcd_clearDisplay();
+ 37a:	4e df       	rcall	.-356    	; 0x218 <lcd_clearDisplay>
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+ 37c:	8f ef       	ldi	r24, 0xFF	; 255
+ 37e:	93 e2       	ldi	r25, 0x23	; 35
+ 380:	01 97       	sbiw	r24, 0x01	; 1
+ 382:	f1 f7       	brne	.-4      	; 0x380 <main+0xb2>
+ 384:	00 c0       	rjmp	.+0      	; 0x386 <main+0xb8>
+ 386:	00 00       	nop
+			_delay_us(2000);
+			lcd_select(PIN_EN2);
+ 388:	81 e0       	ldi	r24, 0x01	; 1
+ 38a:	96 de       	rcall	.-724    	; 0xb8 <lcd_select>
+			lcd_clearDisplay();
+ 38c:	45 df       	rcall	.-374    	; 0x218 <lcd_clearDisplay>
+ 38e:	8f ef       	ldi	r24, 0xFF	; 255
+ 390:	93 e2       	ldi	r25, 0x23	; 35
+ 392:	01 97       	sbiw	r24, 0x01	; 1
+ 394:	f1 f7       	brne	.-4      	; 0x392 <main+0xc4>
+ 396:	00 c0       	rjmp	.+0      	; 0x398 <main+0xca>
+ 398:	00 00       	nop
+			_delay_us(2000);
+			lcd_select(PIN_EN1);
+ 39a:	87 e0       	ldi	r24, 0x07	; 7
+ 39c:	8d de       	rcall	.-742    	; 0xb8 <lcd_select>
+			lcd_putstr("Hilfe");
+ 39e:	80 e3       	ldi	r24, 0x30	; 48
+ 3a0:	91 e0       	ldi	r25, 0x01	; 1
+ 3a2:	1d df       	rcall	.-454    	; 0x1de <lcd_putstr>
+			lcd_select(PIN_EN2);
+ 3a4:	81 e0       	ldi	r24, 0x01	; 1
+ 3a6:	88 de       	rcall	.-752    	; 0xb8 <lcd_select>
+			lcd_putstr("OK ;D");
+ 3a8:	86 e3       	ldi	r24, 0x36	; 54
+ 3aa:	91 e0       	ldi	r25, 0x01	; 1
+ 3ac:	18 df       	rcall	.-464    	; 0x1de <lcd_putstr>
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+ 3ae:	9f ef       	ldi	r25, 0xFF	; 255
+ 3b0:	2f e3       	ldi	r18, 0x3F	; 63
+ 3b2:	88 e3       	ldi	r24, 0x38	; 56
+ 3b4:	91 50       	subi	r25, 0x01	; 1
+ 3b6:	20 40       	sbci	r18, 0x00	; 0
+ 3b8:	80 40       	sbci	r24, 0x00	; 0
+ 3ba:	e1 f7       	brne	.-8      	; 0x3b4 <main+0xe6>
+ 3bc:	00 c0       	rjmp	.+0      	; 0x3be <main+0xf0>
+ 3be:	00 00       	nop
+ 3c0:	9c cf       	rjmp	.-200    	; 0x2fa <main+0x2c>
+
+000003c2 <strcpy>:
+ 3c2:	fb 01       	movw	r30, r22
+ 3c4:	dc 01       	movw	r26, r24
+ 3c6:	01 90       	ld	r0, Z+
+ 3c8:	0d 92       	st	X+, r0
+ 3ca:	00 20       	and	r0, r0
+ 3cc:	e1 f7       	brne	.-8      	; 0x3c6 <strcpy+0x4>
+ 3ce:	08 95       	ret
+
+000003d0 <_exit>:
+ 3d0:	f8 94       	cli
+
+000003d2 <__stop_program>:
+ 3d2:	ff cf       	rjmp	.-2      	; 0x3d2 <__stop_program>
