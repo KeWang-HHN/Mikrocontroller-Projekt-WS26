@@ -137,5 +137,11 @@ void showProduct()
 
 int readInput()
 {
-	
+	if(msg_ready)
+	{
+		cli();
+		strcpy(MasterInput,(const char*)rx_buffer);
+		msg_ready = 0;
+		sei();
+		Input = atoi(MasterInput);
 }

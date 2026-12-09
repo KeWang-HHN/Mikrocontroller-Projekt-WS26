@@ -41,6 +41,10 @@ void CashCompare(void);						// Preis des Produkt x mit eingeworfenem Geld vergl
 void CashCalcChange(void);					// Berechnen des Rückgeldes 
 //================================ Münzerkennung ======================================================================================
 void MotorSelection(void);					// Auswahl des anzusprechenden Motors
+//================================ Master======================================================================================
+void SPI_MasterInit();
+uint8_t SPI_masterTransmit(uint8_t cData);
+void SPI_sendString(char* str);
 
 
 int main(void)
@@ -115,4 +119,17 @@ void DisplayShowCash(uint16_t RemaningAmount){
 	lcd_clearline(1);
 	lcd_gotoxy(1,0);					// Cursor auf 2. Zeile, 1. Zeichen
 	lcd_putstr(buffer);					// Ausgabe Festtext: 16 Zeichen
+}
+
+void SPI_sendString(char *str){
+	PORTB &= ~(1 << SS_PIN);	//Slave aktivieren
+	_delay_us(10);
+	
+	while(*str != '\0'){
+		SPI_masterTransmit((uint8_t)* str++);
+		_delay_us(100);
+	}
+	SPI_masterTransmit('\0');	//String-Ende markieren
+	_delay_us(10);
+	PORTB |= (1<<SS_PIN);		//Slave deaktivieren
 }
