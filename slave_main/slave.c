@@ -30,8 +30,15 @@ void DisplayShowProductPrice(uint16_t ProductPrice);
 void DisplayShowCash(uint16_t RemaningAmount);
 
 void showProduct();
+void showProductPrice();
+void showCash();
 int readInput();
 
+// ================================ Produkttabelle ======================================================================================
+const char ProductNames [5][8] = {"Haribo","Hanuta","Riegel","Cola","RedBull"};
+uint16_t ProductPrices [5] = {80,120,150,200,250};
+uint16_t ProductPos[5][2] = {{1,1},{1,2},{1,3},{2,1},{2,2}};
+	
 
 static void SPI_slaveInit(void){
 	DDRB |= (1 << PB4);		//MISO PB4
@@ -58,6 +65,8 @@ ISR(SPI_STC_vect){
 	}
 }
 
+
+
 int main(void){
 	char text[BUFF_SIZE];
 	SPI_slaveInit();
@@ -83,7 +92,8 @@ int main(void){
 					break;
 				
 				case (3):
-					
+					showCash();
+					break;
 			}
 		}
 	}
@@ -132,16 +142,42 @@ void DisplayShowCash(uint16_t RemaningAmount){
 void showProduct()
 {
 	int ProductNR = readInput();
-	;
+	
+	lcd_select(PIN_EN1);
+	lcd_clearDisplay();
+	_delay_us(2000);
+	lcd_gotoxy(0,0);
+	lcd_putstr((char*)ProductNames[ProductNR]);
+	
+}
+
+void showProductPrice()
+{
+	int ProductNR = readInput();
+	
+	lcd_select(PIN_EN1);
+	DisplayShowProductPrice(ProductNR[ProductNR]);
+}
+
+showCash()
+{
+	int CashReturn = readInput();
+	
+	lcd_select(PIN_EN1);
+	DisplayShowCash(CashReturn);
 }
 
 int readInput()
 {
+	char MasterInput[BUFF_SIZE];
 	if(msg_ready)
 	{
 		cli();
 		strcpy(MasterInput,(const char*)rx_buffer);
 		msg_ready = 0;
 		sei();
-		Input = atoi(MasterInput);
+		int Input = atoi(MasterInput);
+		return Input;
+	}
 }
+
