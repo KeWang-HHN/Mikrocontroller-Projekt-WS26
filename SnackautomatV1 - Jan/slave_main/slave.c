@@ -72,6 +72,7 @@ int main(void){
 	SPI_slaveInit();
 	sei();		//globale Interrupts aktivieren
 	initDisplay();
+	DisplayIdle();
 	while(1)
 	{
 		if(msg_ready)
@@ -91,7 +92,11 @@ int main(void){
 					showProduct();
 					break;
 				
-				case (3):
+				case(3):
+					bringProduct();
+					break;
+					
+				case (4):
 					showCash();
 					break;
 			}
@@ -105,10 +110,11 @@ void initDisplay()
 	
 	lcd_gotoxy(0,0);
 	lcd_putstr("- SPI test -");
-	_delay_us(2000);
+	_delay_ms(2000);
 }
 
 void DisplayIdle(){
+	lcd_select(PIN_EN1);
 	lcd_gotoxy(0,0);					// Cursor auf 1. Zeile, 1. Zeichen
 	lcd_putstr("=====Produkt====");		// Ausgabe Festtext: 16 Zeichen
 	
