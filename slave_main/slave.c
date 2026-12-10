@@ -101,7 +101,7 @@ int main(void){
 
 void initDisplay()
 {
-	lcd_init();
+	lcd_init(PIN_EN1);
 	
 	lcd_gotoxy(0,0);
 	lcd_putstr("- SPI test -");
@@ -156,7 +156,7 @@ void showProductPrice()
 	int ProductNR = readInput();
 	
 	lcd_select(PIN_EN1);
-	DisplayShowProductPrice(ProductNR[ProductNR]);
+	DisplayShowProductPrice(ProductPrices[ProductNR]);
 }
 
 showCash()

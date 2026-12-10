@@ -123,13 +123,7 @@
     <Compile Include="lcd_lib_de.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="main.c">
-      <SubType>compile</SubType>
-    </Compile>
     <Compile Include="master.c">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="slave.c">
       <SubType>compile</SubType>
     </Compile>
   </ItemGroup>
