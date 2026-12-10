@@ -31,6 +31,7 @@ void DisplayShowCash(uint16_t RemaningAmount);
 
 void showProduct();
 void showProductPrice();
+void bringProduct();
 void showCash();
 int readInput();
 
@@ -133,6 +134,17 @@ void DisplayShowProductPrice(uint16_t ProductPrice){
 	lcd_putstr(buffer);					// Ausgabe Festtext: 16 Zeichen
 }
 
+void DisplayBringProduct(uint16_t Product)
+{
+	char buf[16];
+	uint8_t i = 2;
+	snprintf(buf, sizeof(buf), "%u,%u", (unsigned)ProdutPos[i][0], (unsigned)ProductPos[i][1]);
+	lcd_gotoxy(0,0);
+	lcd_putstr("gewählte Produktposition");
+	lcd_gotoxy(1,0);
+	lcd_putstr(buf);
+}
+
 void DisplayShowCash(uint16_t RemaningAmount){
 	uint16_t euro = RemaningAmount / 100;
 	uint16_t cents = RemaningAmount % 100;
@@ -165,7 +177,16 @@ void showProductPrice()
 	DisplayShowProductPrice(ProductPrices[ProductNR]);
 }
 
-showCash()
+void bringProduct()
+{
+	int ProductNR = readInput();
+	
+	lcd_select(PIN_EN2);
+	DisplayBringProduct(ProductNR);
+	
+}
+
+void showCash()
 {
 	int CashReturn = readInput();
 	
