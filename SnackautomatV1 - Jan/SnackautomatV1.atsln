@@ -5,8 +5,6 @@ VisualStudioVersion = 14.0.23107.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{54F91283-7BC4-4236-8FF9-10F437C3AD48}") = "SnackautomatV1", "SnackautomatV1.cproj", "{DCE6C7E3-EE26-4D79-826B-08594B9AD897}"
 EndProject
-Project("{54F91283-7BC4-4236-8FF9-10F437C3AD48}") = "slave_main", "..\slave_main\slave_main.cproj", "{C80A0E6C-9770-485B-91C6-141D55B5D52C}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|AVR = Debug|AVR
@@ -17,10 +15,6 @@ Global
 		{DCE6C7E3-EE26-4D79-826B-08594B9AD897}.Debug|AVR.Build.0 = Debug|AVR
 		{DCE6C7E3-EE26-4D79-826B-08594B9AD897}.Release|AVR.ActiveCfg = Release|AVR
 		{DCE6C7E3-EE26-4D79-826B-08594B9AD897}.Release|AVR.Build.0 = Release|AVR
-		{C80A0E6C-9770-485B-91C6-141D55B5D52C}.Debug|AVR.ActiveCfg = Debug|AVR
-		{C80A0E6C-9770-485B-91C6-141D55B5D52C}.Debug|AVR.Build.0 = Debug|AVR
-		{C80A0E6C-9770-485B-91C6-141D55B5D52C}.Release|AVR.ActiveCfg = Release|AVR
-		{C80A0E6C-9770-485B-91C6-141D55B5D52C}.Release|AVR.Build.0 = Release|AVR
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
