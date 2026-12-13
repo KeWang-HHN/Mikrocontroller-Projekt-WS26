@@ -1,0 +1,735 @@
+
+Master.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .data         00000036  00800100  000004c0  00000554  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  1 .text         000004c0  00000000  00000000  00000094  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .bss          00000019  00800136  00800136  0000058a  2**0
+                  ALLOC
+  3 .comment      00000030  00000000  00000000  0000058a  2**0
+                  CONTENTS, READONLY
+  4 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  000005bc  2**2
+                  CONTENTS, READONLY
+  5 .debug_aranges 00000098  00000000  00000000  000005f8  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  6 .debug_info   00000ce5  00000000  00000000  00000690  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  7 .debug_abbrev 000007fd  00000000  00000000  00001375  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  8 .debug_line   000006bf  00000000  00000000  00001b72  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  9 .debug_frame  00000140  00000000  00000000  00002234  2**2
+                  CONTENTS, READONLY, DEBUGGING
+ 10 .debug_str    000005e0  00000000  00000000  00002374  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 11 .debug_loc    0000035a  00000000  00000000  00002954  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 12 .debug_ranges 00000088  00000000  00000000  00002cae  2**0
+                  CONTENTS, READONLY, DEBUGGING
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+   0:	19 c0       	rjmp	.+50     	; 0x34 <__ctors_end>
+   2:	33 c0       	rjmp	.+102    	; 0x6a <__bad_interrupt>
+   4:	32 c0       	rjmp	.+100    	; 0x6a <__bad_interrupt>
+   6:	31 c0       	rjmp	.+98     	; 0x6a <__bad_interrupt>
+   8:	30 c0       	rjmp	.+96     	; 0x6a <__bad_interrupt>
+   a:	2f c0       	rjmp	.+94     	; 0x6a <__bad_interrupt>
+   c:	2e c0       	rjmp	.+92     	; 0x6a <__bad_interrupt>
+   e:	2d c0       	rjmp	.+90     	; 0x6a <__bad_interrupt>
+  10:	2c c0       	rjmp	.+88     	; 0x6a <__bad_interrupt>
+  12:	2c c0       	rjmp	.+88     	; 0x6c <__vector_9>
+  14:	2a c0       	rjmp	.+84     	; 0x6a <__bad_interrupt>
+  16:	29 c0       	rjmp	.+82     	; 0x6a <__bad_interrupt>
+  18:	28 c0       	rjmp	.+80     	; 0x6a <__bad_interrupt>
+  1a:	27 c0       	rjmp	.+78     	; 0x6a <__bad_interrupt>
+  1c:	26 c0       	rjmp	.+76     	; 0x6a <__bad_interrupt>
+  1e:	25 c0       	rjmp	.+74     	; 0x6a <__bad_interrupt>
+  20:	24 c0       	rjmp	.+72     	; 0x6a <__bad_interrupt>
+  22:	23 c0       	rjmp	.+70     	; 0x6a <__bad_interrupt>
+  24:	22 c0       	rjmp	.+68     	; 0x6a <__bad_interrupt>
+  26:	21 c0       	rjmp	.+66     	; 0x6a <__bad_interrupt>
+  28:	20 c0       	rjmp	.+64     	; 0x6a <__bad_interrupt>
+  2a:	1f c0       	rjmp	.+62     	; 0x6a <__bad_interrupt>
+  2c:	1e c0       	rjmp	.+60     	; 0x6a <__bad_interrupt>
+  2e:	1d c0       	rjmp	.+58     	; 0x6a <__bad_interrupt>
+  30:	1c c0       	rjmp	.+56     	; 0x6a <__bad_interrupt>
+  32:	1b c0       	rjmp	.+54     	; 0x6a <__bad_interrupt>
+
+00000034 <__ctors_end>:
+  34:	11 24       	eor	r1, r1
+  36:	1f be       	out	0x3f, r1	; 63
+  38:	cf ef       	ldi	r28, 0xFF	; 255
+  3a:	d4 e0       	ldi	r29, 0x04	; 4
+  3c:	de bf       	out	0x3e, r29	; 62
+  3e:	cd bf       	out	0x3d, r28	; 61
+
+00000040 <__do_copy_data>:
+  40:	11 e0       	ldi	r17, 0x01	; 1
+  42:	a0 e0       	ldi	r26, 0x00	; 0
+  44:	b1 e0       	ldi	r27, 0x01	; 1
+  46:	e0 ec       	ldi	r30, 0xC0	; 192
+  48:	f4 e0       	ldi	r31, 0x04	; 4
+  4a:	02 c0       	rjmp	.+4      	; 0x50 <__do_copy_data+0x10>
+  4c:	05 90       	lpm	r0, Z+
+  4e:	0d 92       	st	X+, r0
+  50:	a6 33       	cpi	r26, 0x36	; 54
+  52:	b1 07       	cpc	r27, r17
+  54:	d9 f7       	brne	.-10     	; 0x4c <__do_copy_data+0xc>
+
+00000056 <__do_clear_bss>:
+  56:	21 e0       	ldi	r18, 0x01	; 1
+  58:	a6 e3       	ldi	r26, 0x36	; 54
+  5a:	b1 e0       	ldi	r27, 0x01	; 1
+  5c:	01 c0       	rjmp	.+2      	; 0x60 <.do_clear_bss_start>
+
+0000005e <.do_clear_bss_loop>:
+  5e:	1d 92       	st	X+, r1
+
+00000060 <.do_clear_bss_start>:
+  60:	af 34       	cpi	r26, 0x4F	; 79
+  62:	b2 07       	cpc	r27, r18
+  64:	e1 f7       	brne	.-8      	; 0x5e <.do_clear_bss_loop>
+  66:	47 d1       	rcall	.+654    	; 0x2f6 <main>
+  68:	29 c2       	rjmp	.+1106   	; 0x4bc <_exit>
+
+0000006a <__bad_interrupt>:
+  6a:	ca cf       	rjmp	.-108    	; 0x0 <__vectors>
+
+0000006c <__vector_9>:
+		rueckgeldAnzahl[i] = rueckgeld / CashValues[i];		// Wie oft passt der Größte Münzenwert in das Rückgeld
+		rueckgeld = rueckgeld % CashValues[i];				// Wie viel geld muss danach noch rückerstattet werden
+	}
+}
+
+void MotorSelection(void){
+  6c:	1f 92       	push	r1
+  6e:	0f 92       	push	r0
+  70:	0f b6       	in	r0, 0x3f	; 63
+  72:	0f 92       	push	r0
+  74:	11 24       	eor	r1, r1
+  76:	8f 93       	push	r24
+  78:	81 e0       	ldi	r24, 0x01	; 1
+  7a:	80 93 4e 01 	sts	0x014E, r24	; 0x80014e <timertick>
+  7e:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <vorteiler>
+  82:	81 50       	subi	r24, 0x01	; 1
+  84:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <vorteiler>
+  88:	81 11       	cpse	r24, r1
+  8a:	13 c0       	rjmp	.+38     	; 0xb2 <__vector_9+0x46>
+  8c:	8a e5       	ldi	r24, 0x5A	; 90
+  8e:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <vorteiler>
+  92:	81 e0       	ldi	r24, 0x01	; 1
+  94:	80 93 4c 01 	sts	0x014C, r24	; 0x80014c <takt10ms>
+  98:	80 91 28 01 	lds	r24, 0x0128	; 0x800128 <hundertstel>
+  9c:	81 50       	subi	r24, 0x01	; 1
+  9e:	80 93 28 01 	sts	0x0128, r24	; 0x800128 <hundertstel>
+  a2:	81 11       	cpse	r24, r1
+  a4:	06 c0       	rjmp	.+12     	; 0xb2 <__vector_9+0x46>
+  a6:	8a e0       	ldi	r24, 0x0A	; 10
+  a8:	80 93 28 01 	sts	0x0128, r24	; 0x800128 <hundertstel>
+  ac:	81 e0       	ldi	r24, 0x01	; 1
+  ae:	80 93 4d 01 	sts	0x014D, r24	; 0x80014d <takt100ms>
+  b2:	8f 91       	pop	r24
+  b4:	0f 90       	pop	r0
+  b6:	0f be       	out	0x3f, r0	; 63
+  b8:	0f 90       	pop	r0
+  ba:	1f 90       	pop	r1
+  bc:	18 95       	reti
+
+000000be <initTimer>:
+  be:	10 92 b0 00 	sts	0x00B0, r1	; 0x8000b0 <__TEXT_REGION_LENGTH__+0x7fe0b0>
+  c2:	e1 eb       	ldi	r30, 0xB1	; 177
+  c4:	f0 e0       	ldi	r31, 0x00	; 0
+  c6:	80 81       	ld	r24, Z
+  c8:	82 60       	ori	r24, 0x02	; 2
+  ca:	80 83       	st	Z, r24
+  cc:	e0 e7       	ldi	r30, 0x70	; 112
+  ce:	f0 e0       	ldi	r31, 0x00	; 0
+  d0:	80 81       	ld	r24, Z
+  d2:	81 60       	ori	r24, 0x01	; 1
+  d4:	80 83       	st	Z, r24
+  d6:	08 95       	ret
+
+000000d8 <initPorts>:
+  d8:	8a b1       	in	r24, 0x0a	; 10
+  da:	80 6f       	ori	r24, 0xF0	; 240
+  dc:	8a b9       	out	0x0a, r24	; 10
+  de:	8b b1       	in	r24, 0x0b	; 11
+  e0:	80 6f       	ori	r24, 0xF0	; 240
+  e2:	8b b9       	out	0x0b, r24	; 11
+  e4:	8a b1       	in	r24, 0x0a	; 10
+  e6:	81 7f       	andi	r24, 0xF1	; 241
+  e8:	8a b9       	out	0x0a, r24	; 10
+  ea:	8b b1       	in	r24, 0x0b	; 11
+  ec:	8e 60       	ori	r24, 0x0E	; 14
+  ee:	8b b9       	out	0x0b, r24	; 11
+  f0:	87 b1       	in	r24, 0x07	; 7
+  f2:	80 7e       	andi	r24, 0xE0	; 224
+  f4:	87 b9       	out	0x07, r24	; 7
+  f6:	88 b1       	in	r24, 0x08	; 8
+  f8:	8f 61       	ori	r24, 0x1F	; 31
+  fa:	88 b9       	out	0x08, r24	; 8
+  fc:	08 95       	ret
+
+000000fe <NumpadReadInput>:
+  fe:	cf 93       	push	r28
+ 100:	df 93       	push	r29
+ 102:	cd b7       	in	r28, 0x3d	; 61
+ 104:	de b7       	in	r29, 0x3e	; 62
+ 106:	2c 97       	sbiw	r28, 0x0c	; 12
+ 108:	0f b6       	in	r0, 0x3f	; 63
+ 10a:	f8 94       	cli
+ 10c:	de bf       	out	0x3e, r29	; 62
+ 10e:	0f be       	out	0x3f, r0	; 63
+ 110:	cd bf       	out	0x3d, r28	; 61
+ 112:	30 e0       	ldi	r19, 0x00	; 0
+ 114:	43 c0       	rjmp	.+134    	; 0x19c <NumpadReadInput+0x9e>
+ 116:	8b b1       	in	r24, 0x0b	; 11
+ 118:	80 6f       	ori	r24, 0xF0	; 240
+ 11a:	8b b9       	out	0x0b, r24	; 11
+ 11c:	2b b1       	in	r18, 0x0b	; 11
+ 11e:	63 2f       	mov	r22, r19
+ 120:	70 e0       	ldi	r23, 0x00	; 0
+ 122:	ab 01       	movw	r20, r22
+ 124:	4c 5f       	subi	r20, 0xFC	; 252
+ 126:	5f 4f       	sbci	r21, 0xFF	; 255
+ 128:	81 e0       	ldi	r24, 0x01	; 1
+ 12a:	90 e0       	ldi	r25, 0x00	; 0
+ 12c:	02 c0       	rjmp	.+4      	; 0x132 <NumpadReadInput+0x34>
+ 12e:	88 0f       	add	r24, r24
+ 130:	99 1f       	adc	r25, r25
+ 132:	4a 95       	dec	r20
+ 134:	e2 f7       	brpl	.-8      	; 0x12e <NumpadReadInput+0x30>
+ 136:	80 95       	com	r24
+ 138:	82 23       	and	r24, r18
+ 13a:	8b b9       	out	0x0b, r24	; 11
+ 13c:	8d e3       	ldi	r24, 0x3D	; 61
+ 13e:	8a 95       	dec	r24
+ 140:	f1 f7       	brne	.-4      	; 0x13e <NumpadReadInput+0x40>
+ 142:	00 c0       	rjmp	.+0      	; 0x144 <NumpadReadInput+0x46>
+ 144:	20 e0       	ldi	r18, 0x00	; 0
+ 146:	27 c0       	rjmp	.+78     	; 0x196 <NumpadReadInput+0x98>
+ 148:	89 b1       	in	r24, 0x09	; 9
+ 14a:	42 2f       	mov	r20, r18
+ 14c:	50 e0       	ldi	r21, 0x00	; 0
+ 14e:	fa 01       	movw	r30, r20
+ 150:	31 96       	adiw	r30, 0x01	; 1
+ 152:	90 e0       	ldi	r25, 0x00	; 0
+ 154:	02 c0       	rjmp	.+4      	; 0x15a <NumpadReadInput+0x5c>
+ 156:	95 95       	asr	r25
+ 158:	87 95       	ror	r24
+ 15a:	ea 95       	dec	r30
+ 15c:	e2 f7       	brpl	.-8      	; 0x156 <NumpadReadInput+0x58>
+ 15e:	80 fd       	sbrc	r24, 0
+ 160:	19 c0       	rjmp	.+50     	; 0x194 <NumpadReadInput+0x96>
+ 162:	8c e0       	ldi	r24, 0x0C	; 12
+ 164:	ea e2       	ldi	r30, 0x2A	; 42
+ 166:	f1 e0       	ldi	r31, 0x01	; 1
+ 168:	de 01       	movw	r26, r28
+ 16a:	11 96       	adiw	r26, 0x01	; 1
+ 16c:	01 90       	ld	r0, Z+
+ 16e:	0d 92       	st	X+, r0
+ 170:	8a 95       	dec	r24
+ 172:	e1 f7       	brne	.-8      	; 0x16c <NumpadReadInput+0x6e>
+ 174:	cb 01       	movw	r24, r22
+ 176:	88 0f       	add	r24, r24
+ 178:	99 1f       	adc	r25, r25
+ 17a:	68 0f       	add	r22, r24
+ 17c:	79 1f       	adc	r23, r25
+ 17e:	81 e0       	ldi	r24, 0x01	; 1
+ 180:	90 e0       	ldi	r25, 0x00	; 0
+ 182:	8c 0f       	add	r24, r28
+ 184:	9d 1f       	adc	r25, r29
+ 186:	68 0f       	add	r22, r24
+ 188:	79 1f       	adc	r23, r25
+ 18a:	fb 01       	movw	r30, r22
+ 18c:	e4 0f       	add	r30, r20
+ 18e:	f5 1f       	adc	r31, r21
+ 190:	80 81       	ld	r24, Z
+ 192:	08 c0       	rjmp	.+16     	; 0x1a4 <NumpadReadInput+0xa6>
+ 194:	2f 5f       	subi	r18, 0xFF	; 255
+ 196:	23 30       	cpi	r18, 0x03	; 3
+ 198:	b8 f2       	brcs	.-82     	; 0x148 <NumpadReadInput+0x4a>
+ 19a:	3f 5f       	subi	r19, 0xFF	; 255
+ 19c:	34 30       	cpi	r19, 0x04	; 4
+ 19e:	08 f4       	brcc	.+2      	; 0x1a2 <NumpadReadInput+0xa4>
+ 1a0:	ba cf       	rjmp	.-140    	; 0x116 <NumpadReadInput+0x18>
+ 1a2:	80 e0       	ldi	r24, 0x00	; 0
+ 1a4:	2c 96       	adiw	r28, 0x0c	; 12
+ 1a6:	0f b6       	in	r0, 0x3f	; 63
+ 1a8:	f8 94       	cli
+ 1aa:	de bf       	out	0x3e, r29	; 62
+ 1ac:	0f be       	out	0x3f, r0	; 63
+ 1ae:	cd bf       	out	0x3d, r28	; 61
+ 1b0:	df 91       	pop	r29
+ 1b2:	cf 91       	pop	r28
+ 1b4:	08 95       	ret
+
+000001b6 <NumpadProduktSuchen>:
+ 1b6:	20 e0       	ldi	r18, 0x00	; 0
+ 1b8:	1b c0       	rjmp	.+54     	; 0x1f0 <NumpadProduktSuchen+0x3a>
+ 1ba:	62 2f       	mov	r22, r18
+ 1bc:	70 e0       	ldi	r23, 0x00	; 0
+ 1be:	fb 01       	movw	r30, r22
+ 1c0:	ee 0f       	add	r30, r30
+ 1c2:	ff 1f       	adc	r31, r31
+ 1c4:	eb 5f       	subi	r30, 0xFB	; 251
+ 1c6:	fe 4f       	sbci	r31, 0xFE	; 254
+ 1c8:	91 81       	ldd	r25, Z+1	; 0x01
+ 1ca:	30 81       	ld	r19, Z
+ 1cc:	99 0f       	add	r25, r25
+ 1ce:	49 2f       	mov	r20, r25
+ 1d0:	44 0f       	add	r20, r20
+ 1d2:	44 0f       	add	r20, r20
+ 1d4:	94 0f       	add	r25, r20
+ 1d6:	93 0f       	add	r25, r19
+ 1d8:	98 13       	cpse	r25, r24
+ 1da:	09 c0       	rjmp	.+18     	; 0x1ee <NumpadProduktSuchen+0x38>
+ 1dc:	fb 01       	movw	r30, r22
+ 1de:	e0 50       	subi	r30, 0x00	; 0
+ 1e0:	ff 4f       	sbci	r31, 0xFF	; 255
+ 1e2:	90 81       	ld	r25, Z
+ 1e4:	99 23       	and	r25, r25
+ 1e6:	19 f0       	breq	.+6      	; 0x1ee <NumpadProduktSuchen+0x38>
+ 1e8:	81 e0       	ldi	r24, 0x01	; 1
+ 1ea:	82 0f       	add	r24, r18
+ 1ec:	08 95       	ret
+ 1ee:	2f 5f       	subi	r18, 0xFF	; 255
+ 1f0:	25 30       	cpi	r18, 0x05	; 5
+ 1f2:	18 f3       	brcs	.-58     	; 0x1ba <NumpadProduktSuchen+0x4>
+ 1f4:	80 e0       	ldi	r24, 0x00	; 0
+ 1f6:	08 95       	ret
+
+000001f8 <NumpadSelection>:
+ 1f8:	80 91 36 01 	lds	r24, 0x0136	; 0x800136 <__data_end>
+ 1fc:	88 23       	and	r24, r24
+ 1fe:	69 f0       	breq	.+26     	; 0x21a <__EEPROM_REGION_LENGTH__+0x1a>
+ 200:	90 e0       	ldi	r25, 0x00	; 0
+ 202:	01 97       	sbiw	r24, 0x01	; 1
+ 204:	fc 01       	movw	r30, r24
+ 206:	e0 50       	subi	r30, 0x00	; 0
+ 208:	ff 4f       	sbci	r31, 0xFF	; 255
+ 20a:	20 81       	ld	r18, Z
+ 20c:	22 23       	and	r18, r18
+ 20e:	29 f0       	breq	.+10     	; 0x21a <__EEPROM_REGION_LENGTH__+0x1a>
+ 210:	fc 01       	movw	r30, r24
+ 212:	e0 50       	subi	r30, 0x00	; 0
+ 214:	ff 4f       	sbci	r31, 0xFF	; 255
+ 216:	21 50       	subi	r18, 0x01	; 1
+ 218:	20 83       	st	Z, r18
+ 21a:	08 95       	ret
+
+0000021c <CashReadInput>:
+ 21c:	40 e0       	ldi	r20, 0x00	; 0
+ 21e:	31 c0       	rjmp	.+98     	; 0x282 <CashReadInput+0x66>
+ 220:	86 b1       	in	r24, 0x06	; 6
+ 222:	24 2f       	mov	r18, r20
+ 224:	30 e0       	ldi	r19, 0x00	; 0
+ 226:	f9 01       	movw	r30, r18
+ 228:	ed 5d       	subi	r30, 0xDD	; 221
+ 22a:	fe 4f       	sbci	r31, 0xFE	; 254
+ 22c:	90 e0       	ldi	r25, 0x00	; 0
+ 22e:	00 80       	ld	r0, Z
+ 230:	02 c0       	rjmp	.+4      	; 0x236 <CashReadInput+0x1a>
+ 232:	95 95       	asr	r25
+ 234:	87 95       	ror	r24
+ 236:	0a 94       	dec	r0
+ 238:	e2 f7       	brpl	.-8      	; 0x232 <CashReadInput+0x16>
+ 23a:	51 e0       	ldi	r21, 0x01	; 1
+ 23c:	bc 01       	movw	r22, r24
+ 23e:	61 70       	andi	r22, 0x01	; 1
+ 240:	77 27       	eor	r23, r23
+ 242:	80 fd       	sbrc	r24, 0
+ 244:	50 e0       	ldi	r21, 0x00	; 0
+ 246:	67 2b       	or	r22, r23
+ 248:	b9 f4       	brne	.+46     	; 0x278 <CashReadInput+0x5c>
+ 24a:	f9 01       	movw	r30, r18
+ 24c:	e1 5c       	subi	r30, 0xC1	; 193
+ 24e:	fe 4f       	sbci	r31, 0xFE	; 254
+ 250:	80 81       	ld	r24, Z
+ 252:	81 11       	cpse	r24, r1
+ 254:	11 c0       	rjmp	.+34     	; 0x278 <CashReadInput+0x5c>
+ 256:	f9 01       	movw	r30, r18
+ 258:	ee 0f       	add	r30, r30
+ 25a:	ff 1f       	adc	r31, r31
+ 25c:	e7 5e       	subi	r30, 0xE7	; 231
+ 25e:	fe 4f       	sbci	r31, 0xFE	; 254
+ 260:	80 81       	ld	r24, Z
+ 262:	91 81       	ldd	r25, Z+1	; 0x01
+ 264:	60 91 3d 01 	lds	r22, 0x013D	; 0x80013d <guthabenCent>
+ 268:	70 91 3e 01 	lds	r23, 0x013E	; 0x80013e <guthabenCent+0x1>
+ 26c:	86 0f       	add	r24, r22
+ 26e:	97 1f       	adc	r25, r23
+ 270:	90 93 3e 01 	sts	0x013E, r25	; 0x80013e <guthabenCent+0x1>
+ 274:	80 93 3d 01 	sts	0x013D, r24	; 0x80013d <guthabenCent>
+ 278:	f9 01       	movw	r30, r18
+ 27a:	e1 5c       	subi	r30, 0xC1	; 193
+ 27c:	fe 4f       	sbci	r31, 0xFE	; 254
+ 27e:	50 83       	st	Z, r21
+ 280:	4f 5f       	subi	r20, 0xFF	; 255
+ 282:	45 30       	cpi	r20, 0x05	; 5
+ 284:	68 f2       	brcs	.-102    	; 0x220 <CashReadInput+0x4>
+ 286:	08 95       	ret
+
+00000288 <CashCalcChange>:
+ 288:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <guthabenCent>
+ 28c:	90 91 3e 01 	lds	r25, 0x013E	; 0x80013e <guthabenCent+0x1>
+ 290:	e0 91 36 01 	lds	r30, 0x0136	; 0x800136 <__data_end>
+ 294:	f0 e0       	ldi	r31, 0x00	; 0
+ 296:	31 97       	sbiw	r30, 0x01	; 1
+ 298:	ee 0f       	add	r30, r30
+ 29a:	ff 1f       	adc	r31, r31
+ 29c:	e1 5f       	subi	r30, 0xF1	; 241
+ 29e:	fe 4f       	sbci	r31, 0xFE	; 254
+ 2a0:	20 81       	ld	r18, Z
+ 2a2:	31 81       	ldd	r19, Z+1	; 0x01
+ 2a4:	82 1b       	sub	r24, r18
+ 2a6:	93 0b       	sbc	r25, r19
+ 2a8:	44 e0       	ldi	r20, 0x04	; 4
+ 2aa:	11 c0       	rjmp	.+34     	; 0x2ce <CashCalcChange+0x46>
+ 2ac:	24 2f       	mov	r18, r20
+ 2ae:	04 2e       	mov	r0, r20
+ 2b0:	00 0c       	add	r0, r0
+ 2b2:	33 0b       	sbc	r19, r19
+ 2b4:	f9 01       	movw	r30, r18
+ 2b6:	ee 0f       	add	r30, r30
+ 2b8:	ff 1f       	adc	r31, r31
+ 2ba:	e7 5e       	subi	r30, 0xE7	; 231
+ 2bc:	fe 4f       	sbci	r31, 0xFE	; 254
+ 2be:	60 81       	ld	r22, Z
+ 2c0:	71 81       	ldd	r23, Z+1	; 0x01
+ 2c2:	e8 d0       	rcall	.+464    	; 0x494 <__udivmodhi4>
+ 2c4:	f9 01       	movw	r30, r18
+ 2c6:	ea 5b       	subi	r30, 0xBA	; 186
+ 2c8:	fe 4f       	sbci	r31, 0xFE	; 254
+ 2ca:	60 83       	st	Z, r22
+ 2cc:	41 50       	subi	r20, 0x01	; 1
+ 2ce:	44 23       	and	r20, r20
+ 2d0:	6c f7       	brge	.-38     	; 0x2ac <CashCalcChange+0x24>
+ 2d2:	08 95       	ret
+
+000002d4 <SPI_MasterInit>:
+	
+}
+
+void SPI_MasterInit(void){
+		DDR_SPI |= (1<<DD_MOSI) | (1<<DD_SCK) | (1<<SS_PIN);	// MOSI, SCK, SS als Ausgang
+ 2d4:	84 b1       	in	r24, 0x04	; 4
+ 2d6:	8c 62       	ori	r24, 0x2C	; 44
+ 2d8:	84 b9       	out	0x04, r24	; 4
+		DDR_SPI &= ~(1<<PB4);								// MISO als Eingang
+ 2da:	84 b1       	in	r24, 0x04	; 4
+ 2dc:	8f 7e       	andi	r24, 0xEF	; 239
+ 2de:	84 b9       	out	0x04, r24	; 4
+		PORTB   |= (1<<SS_PIN);								// SS HIGH = Slave nicht ausgewaehlt
+ 2e0:	85 b1       	in	r24, 0x05	; 5
+ 2e2:	84 60       	ori	r24, 0x04	; 4
+ 2e4:	85 b9       	out	0x05, r24	; 5
+	
+	SPCR = (1<<SPE) | (1<<MSTR) | (1<<SPR1) | (1<<SPR0);	// SPI an, Master, F_CPU/128
+ 2e6:	83 e5       	ldi	r24, 0x53	; 83
+ 2e8:	8c bd       	out	0x2c, r24	; 44
+ 2ea:	08 95       	ret
+
+000002ec <init>:
+		}
+	}
+}
+
+void init(void){
+	initTimer();
+ 2ec:	e8 de       	rcall	.-560    	; 0xbe <initTimer>
+	initPorts();
+ 2ee:	f4 de       	rcall	.-536    	; 0xd8 <initPorts>
+	SPI_MasterInit();
+ 2f0:	f1 df       	rcall	.-30     	; 0x2d4 <SPI_MasterInit>
+	sei();			// Gennerelle Interupts einschalten
+ 2f2:	78 94       	sei
+ 2f4:	08 95       	ret
+
+000002f6 <main>:
+uint8_t ProductPos[PRODUCT_AMOUNT][2] = {{1,1},{1,2},{1,3},{2,1},{2,2}};	// {2,1} -> x:1 y:2
+uint8_t ProductStock[PRODUCT_AMOUNT] = {3,2,5,2,7};	
+
+int main(void)
+{
+	init();	
+ 2f6:	fa df       	rcall	.-12     	; 0x2ec <init>
+	mode = MODE_IDLE;
+ 2f8:	10 92 4b 01 	sts	0x014B, r1	; 0x80014b <mode>
+	while (1){
+		if(takt10ms == true){
+ 2fc:	80 91 4c 01 	lds	r24, 0x014C	; 0x80014c <takt10ms>
+ 300:	88 23       	and	r24, r24
+ 302:	e1 f3       	breq	.-8      	; 0x2fc <main+0x6>
+			takt10ms = false;	
+ 304:	10 92 4c 01 	sts	0x014C, r1	; 0x80014c <takt10ms>
+			char button = NumpadReadInput();	// aktuelle Taste lesen
+ 308:	fa de       	rcall	.-524    	; 0xfe <NumpadReadInput>
+			button_new = '\0';
+ 30a:	10 92 39 01 	sts	0x0139, r1	; 0x800139 <button_new>
+			
+			if (button != button_old){			// Flanke: Taste hat sich geaendert
+ 30e:	90 91 3a 01 	lds	r25, 0x013A	; 0x80013a <button_old>
+ 312:	89 13       	cpse	r24, r25
+				button_new = button;
+ 314:	80 93 39 01 	sts	0x0139, r24	; 0x800139 <button_new>
+			}
+			button_old = button;
+ 318:	80 93 3a 01 	sts	0x013A, r24	; 0x80013a <button_old>
+			
+			
+			switch(mode){
+ 31c:	80 91 4b 01 	lds	r24, 0x014B	; 0x80014b <mode>
+ 320:	82 30       	cpi	r24, 0x02	; 2
+ 322:	09 f4       	brne	.+2      	; 0x326 <main+0x30>
+ 324:	56 c0       	rjmp	.+172    	; 0x3d2 <main+0xdc>
+ 326:	28 f4       	brcc	.+10     	; 0x332 <main+0x3c>
+ 328:	88 23       	and	r24, r24
+ 32a:	51 f0       	breq	.+20     	; 0x340 <main+0x4a>
+ 32c:	81 30       	cpi	r24, 0x01	; 1
+ 32e:	81 f0       	breq	.+32     	; 0x350 <main+0x5a>
+ 330:	ae c0       	rjmp	.+348    	; 0x48e <__DATA_REGION_LENGTH__+0x8e>
+ 332:	83 30       	cpi	r24, 0x03	; 3
+ 334:	09 f4       	brne	.+2      	; 0x338 <main+0x42>
+ 336:	7f c0       	rjmp	.+254    	; 0x436 <__DATA_REGION_LENGTH__+0x36>
+ 338:	84 30       	cpi	r24, 0x04	; 4
+ 33a:	09 f4       	brne	.+2      	; 0x33e <main+0x48>
+ 33c:	93 c0       	rjmp	.+294    	; 0x464 <__DATA_REGION_LENGTH__+0x64>
+ 33e:	a7 c0       	rjmp	.+334    	; 0x48e <__DATA_REGION_LENGTH__+0x8e>
+				//================ Hauptmenü ================
+				case(MODE_IDLE):
+				///////////////////////////////////////////////
+				//SPI-Display0();
+				///////////////////////////////////////////////
+				if(button_new != '\0'){
+ 340:	80 91 39 01 	lds	r24, 0x0139	; 0x800139 <button_new>
+ 344:	88 23       	and	r24, r24
+ 346:	d1 f2       	breq	.-76     	; 0x2fc <main+0x6>
+					mode = MODE_AUSWAHL;
+ 348:	81 e0       	ldi	r24, 0x01	; 1
+ 34a:	80 93 4b 01 	sts	0x014B, r24	; 0x80014b <mode>
+ 34e:	d6 cf       	rjmp	.-84     	; 0x2fc <main+0x6>
+				break;
+				
+				
+				//================ Produktauswahl/ Preisanzeige ================
+				case(MODE_AUSWAHL):
+					if (button_new >= '0' && button_new <= '9' && anzahlZiffern < 2){
+ 350:	80 91 39 01 	lds	r24, 0x0139	; 0x800139 <button_new>
+ 354:	90 ed       	ldi	r25, 0xD0	; 208
+ 356:	98 0f       	add	r25, r24
+ 358:	9a 30       	cpi	r25, 0x0A	; 10
+ 35a:	f8 f4       	brcc	.+62     	; 0x39a <main+0xa4>
+ 35c:	90 91 44 01 	lds	r25, 0x0144	; 0x800144 <anzahlZiffern>
+ 360:	92 30       	cpi	r25, 0x02	; 2
+ 362:	d8 f4       	brcc	.+54     	; 0x39a <main+0xa4>
+						eingabeCode = eingabeCode * 10 + (button_new - '0');	// 1 -> 1, dann 2 -> 12
+ 364:	20 91 45 01 	lds	r18, 0x0145	; 0x800145 <eingabeCode>
+ 368:	22 0f       	add	r18, r18
+ 36a:	32 2f       	mov	r19, r18
+ 36c:	33 0f       	add	r19, r19
+ 36e:	33 0f       	add	r19, r19
+ 370:	23 0f       	add	r18, r19
+ 372:	82 0f       	add	r24, r18
+ 374:	80 53       	subi	r24, 0x30	; 48
+ 376:	80 93 45 01 	sts	0x0145, r24	; 0x800145 <eingabeCode>
+						anzahlZiffern++;
+ 37a:	9f 5f       	subi	r25, 0xFF	; 255
+ 37c:	90 93 44 01 	sts	0x0144, r25	; 0x800144 <anzahlZiffern>
+						if (anzahlZiffern == 2){
+ 380:	92 30       	cpi	r25, 0x02	; 2
+ 382:	09 f0       	breq	.+2      	; 0x386 <main+0x90>
+ 384:	bb cf       	rjmp	.-138    	; 0x2fc <main+0x6>
+							product = NumpadProduktSuchen(eingabeCode);		// 0 = gibt es nicht
+ 386:	17 df       	rcall	.-466    	; 0x1b6 <NumpadProduktSuchen>
+ 388:	80 93 36 01 	sts	0x0136, r24	; 0x800136 <__data_end>
+							if (product == 0){							// ungueltig -> neu eingeben
+ 38c:	81 11       	cpse	r24, r1
+ 38e:	b6 cf       	rjmp	.-148    	; 0x2fc <main+0x6>
+								eingabeCode = 0;
+ 390:	10 92 45 01 	sts	0x0145, r1	; 0x800145 <eingabeCode>
+								anzahlZiffern = 0;
+ 394:	10 92 44 01 	sts	0x0144, r1	; 0x800144 <anzahlZiffern>
+ 398:	b1 cf       	rjmp	.-158    	; 0x2fc <main+0x6>
+							}
+						}
+					}
+					else if (button_new == '#' && product != 0){	// bestaetigen
+ 39a:	83 32       	cpi	r24, 0x23	; 35
+ 39c:	91 f4       	brne	.+36     	; 0x3c2 <main+0xcc>
+ 39e:	90 91 36 01 	lds	r25, 0x0136	; 0x800136 <__data_end>
+ 3a2:	99 23       	and	r25, r25
+ 3a4:	71 f0       	breq	.+28     	; 0x3c2 <main+0xcc>
+						guthabenCent = 0;
+ 3a6:	10 92 3e 01 	sts	0x013E, r1	; 0x80013e <guthabenCent+0x1>
+ 3aa:	10 92 3d 01 	sts	0x013D, r1	; 0x80013d <guthabenCent>
+						geldTimer = GELD_ZEIT;						// 30s-Countdown starten
+ 3ae:	88 eb       	ldi	r24, 0xB8	; 184
+ 3b0:	9b e0       	ldi	r25, 0x0B	; 11
+ 3b2:	90 93 38 01 	sts	0x0138, r25	; 0x800138 <geldTimer+0x1>
+ 3b6:	80 93 37 01 	sts	0x0137, r24	; 0x800137 <geldTimer>
+						mode = MODE_GELD;
+ 3ba:	82 e0       	ldi	r24, 0x02	; 2
+ 3bc:	80 93 4b 01 	sts	0x014B, r24	; 0x80014b <mode>
+ 3c0:	9d cf       	rjmp	.-198    	; 0x2fc <main+0x6>
+					}
+					else if (button_new == '*'){					// abbrechen
+ 3c2:	8a 32       	cpi	r24, 0x2A	; 42
+ 3c4:	09 f0       	breq	.+2      	; 0x3c8 <main+0xd2>
+ 3c6:	9a cf       	rjmp	.-204    	; 0x2fc <main+0x6>
+						product = 0;
+ 3c8:	10 92 36 01 	sts	0x0136, r1	; 0x800136 <__data_end>
+						mode = MODE_IDLE;
+ 3cc:	10 92 4b 01 	sts	0x014B, r1	; 0x80014b <mode>
+ 3d0:	95 cf       	rjmp	.-214    	; 0x2fc <main+0x6>
+					}
+				break;
+				
+				//================ Geldeinwurf ================
+				case(MODE_GELD):
+					CashReadInput();									// Muenzen abfragen (mit Flanke)
+ 3d2:	24 df       	rcall	.-440    	; 0x21c <CashReadInput>
+
+					if (guthabenCent >= ProductPrices[product - 1]){	// genug Geld eingeworfen
+ 3d4:	e0 91 36 01 	lds	r30, 0x0136	; 0x800136 <__data_end>
+ 3d8:	f0 e0       	ldi	r31, 0x00	; 0
+ 3da:	31 97       	sbiw	r30, 0x01	; 1
+ 3dc:	ee 0f       	add	r30, r30
+ 3de:	ff 1f       	adc	r31, r31
+ 3e0:	e1 5f       	subi	r30, 0xF1	; 241
+ 3e2:	fe 4f       	sbci	r31, 0xFE	; 254
+ 3e4:	20 81       	ld	r18, Z
+ 3e6:	31 81       	ldd	r19, Z+1	; 0x01
+ 3e8:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <guthabenCent>
+ 3ec:	90 91 3e 01 	lds	r25, 0x013E	; 0x80013e <guthabenCent+0x1>
+ 3f0:	82 17       	cp	r24, r18
+ 3f2:	93 07       	cpc	r25, r19
+ 3f4:	58 f0       	brcs	.+22     	; 0x40c <__DATA_REGION_LENGTH__+0xc>
+						CashCalcChange();								// NEU: Rueckgeld einmal berechnen
+ 3f6:	48 df       	rcall	.-368    	; 0x288 <CashCalcChange>
+						wartezeit = ANZEIGE_ZEIT;						// NEU: 2s Rueckgeld-Anzeige
+ 3f8:	88 ec       	ldi	r24, 0xC8	; 200
+ 3fa:	90 e0       	ldi	r25, 0x00	; 0
+ 3fc:	90 93 3c 01 	sts	0x013C, r25	; 0x80013c <wartezeit+0x1>
+ 400:	80 93 3b 01 	sts	0x013B, r24	; 0x80013b <wartezeit>
+						mode = MODE_RUECKGELD;
+ 404:	83 e0       	ldi	r24, 0x03	; 3
+ 406:	80 93 4b 01 	sts	0x014B, r24	; 0x80014b <mode>
+ 40a:	78 cf       	rjmp	.-272    	; 0x2fc <main+0x6>
+					}
+					else if (button_new == '*' || geldTimer == 0){		// Abbruch oder 30s abgelaufen
+ 40c:	80 91 39 01 	lds	r24, 0x0139	; 0x800139 <button_new>
+ 410:	8a 32       	cpi	r24, 0x2A	; 42
+ 412:	31 f0       	breq	.+12     	; 0x420 <__DATA_REGION_LENGTH__+0x20>
+ 414:	80 91 37 01 	lds	r24, 0x0137	; 0x800137 <geldTimer>
+ 418:	90 91 38 01 	lds	r25, 0x0138	; 0x800138 <geldTimer+0x1>
+ 41c:	00 97       	sbiw	r24, 0x00	; 0
+ 41e:	29 f4       	brne	.+10     	; 0x42a <__DATA_REGION_LENGTH__+0x2a>
+						// eingeworfenes Geld zurueckgeben (spaeter)
+						product = 0;
+ 420:	10 92 36 01 	sts	0x0136, r1	; 0x800136 <__data_end>
+						mode = MODE_IDLE;
+ 424:	10 92 4b 01 	sts	0x014B, r1	; 0x80014b <mode>
+ 428:	69 cf       	rjmp	.-302    	; 0x2fc <main+0x6>
+					}
+					else {
+						geldTimer--;									// 10ms weniger Restzeit
+ 42a:	01 97       	sbiw	r24, 0x01	; 1
+ 42c:	90 93 38 01 	sts	0x0138, r25	; 0x800138 <geldTimer+0x1>
+ 430:	80 93 37 01 	sts	0x0137, r24	; 0x800137 <geldTimer>
+ 434:	63 cf       	rjmp	.-314    	; 0x2fc <main+0x6>
+					}
+				break;
+				//================ Rückgledausgabe ================
+				case(MODE_RUECKGELD):
+					if (wartezeit > 0){
+ 436:	80 91 3b 01 	lds	r24, 0x013B	; 0x80013b <wartezeit>
+ 43a:	90 91 3c 01 	lds	r25, 0x013C	; 0x80013c <wartezeit+0x1>
+ 43e:	00 97       	sbiw	r24, 0x00	; 0
+ 440:	31 f0       	breq	.+12     	; 0x44e <__DATA_REGION_LENGTH__+0x4e>
+						wartezeit--;				// Rueckgeld 2s anzeigen lassen
+ 442:	01 97       	sbiw	r24, 0x01	; 1
+ 444:	90 93 3c 01 	sts	0x013C, r25	; 0x80013c <wartezeit+0x1>
+ 448:	80 93 3b 01 	sts	0x013B, r24	; 0x80013b <wartezeit>
+ 44c:	57 cf       	rjmp	.-338    	; 0x2fc <main+0x6>
+					}
+					else {
+						NumpadSelection();			// Bestand -1
+ 44e:	d4 de       	rcall	.-600    	; 0x1f8 <NumpadSelection>
+						MotorSelection();			// spaeter: Motor fuer ProductPos ansteuern
+						wartezeit = ANZEIGE_ZEIT;
+ 450:	88 ec       	ldi	r24, 0xC8	; 200
+ 452:	90 e0       	ldi	r25, 0x00	; 0
+ 454:	90 93 3c 01 	sts	0x013C, r25	; 0x80013c <wartezeit+0x1>
+ 458:	80 93 3b 01 	sts	0x013B, r24	; 0x80013b <wartezeit>
+						mode = MODE_AUSGABE;
+ 45c:	84 e0       	ldi	r24, 0x04	; 4
+ 45e:	80 93 4b 01 	sts	0x014B, r24	; 0x80014b <mode>
+ 462:	4c cf       	rjmp	.-360    	; 0x2fc <main+0x6>
+					}				
+				break;
+				//================ Produktausgabe ================
+				case(MODE_AUSGABE):
+				if (wartezeit > 0){
+ 464:	80 91 3b 01 	lds	r24, 0x013B	; 0x80013b <wartezeit>
+ 468:	90 91 3c 01 	lds	r25, 0x013C	; 0x80013c <wartezeit+0x1>
+ 46c:	00 97       	sbiw	r24, 0x00	; 0
+ 46e:	31 f0       	breq	.+12     	; 0x47c <__DATA_REGION_LENGTH__+0x7c>
+					wartezeit--;				// "Bitte entnehmen" 2s anzeigen
+ 470:	01 97       	sbiw	r24, 0x01	; 1
+ 472:	90 93 3c 01 	sts	0x013C, r25	; 0x80013c <wartezeit+0x1>
+ 476:	80 93 3b 01 	sts	0x013B, r24	; 0x80013b <wartezeit>
+ 47a:	40 cf       	rjmp	.-384    	; 0x2fc <main+0x6>
+				}
+				else {
+					product = 0;				// alles fuer den naechsten Kunden zuruecksetzen
+ 47c:	10 92 36 01 	sts	0x0136, r1	; 0x800136 <__data_end>
+					guthabenCent = 0;
+ 480:	10 92 3e 01 	sts	0x013E, r1	; 0x80013e <guthabenCent+0x1>
+ 484:	10 92 3d 01 	sts	0x013D, r1	; 0x80013d <guthabenCent>
+					mode = MODE_IDLE;
+ 488:	10 92 4b 01 	sts	0x014B, r1	; 0x80014b <mode>
+ 48c:	37 cf       	rjmp	.-402    	; 0x2fc <main+0x6>
+				}				
+				break;
+				//================ default ================
+				default: mode = MODE_IDLE;	break;
+ 48e:	10 92 4b 01 	sts	0x014B, r1	; 0x80014b <mode>
+ 492:	34 cf       	rjmp	.-408    	; 0x2fc <main+0x6>
+
+00000494 <__udivmodhi4>:
+ 494:	aa 1b       	sub	r26, r26
+ 496:	bb 1b       	sub	r27, r27
+ 498:	51 e1       	ldi	r21, 0x11	; 17
+ 49a:	07 c0       	rjmp	.+14     	; 0x4aa <__udivmodhi4_ep>
+
+0000049c <__udivmodhi4_loop>:
+ 49c:	aa 1f       	adc	r26, r26
+ 49e:	bb 1f       	adc	r27, r27
+ 4a0:	a6 17       	cp	r26, r22
+ 4a2:	b7 07       	cpc	r27, r23
+ 4a4:	10 f0       	brcs	.+4      	; 0x4aa <__udivmodhi4_ep>
+ 4a6:	a6 1b       	sub	r26, r22
+ 4a8:	b7 0b       	sbc	r27, r23
+
+000004aa <__udivmodhi4_ep>:
+ 4aa:	88 1f       	adc	r24, r24
+ 4ac:	99 1f       	adc	r25, r25
+ 4ae:	5a 95       	dec	r21
+ 4b0:	a9 f7       	brne	.-22     	; 0x49c <__udivmodhi4_loop>
+ 4b2:	80 95       	com	r24
+ 4b4:	90 95       	com	r25
+ 4b6:	bc 01       	movw	r22, r24
+ 4b8:	cd 01       	movw	r24, r26
+ 4ba:	08 95       	ret
+
+000004bc <_exit>:
+ 4bc:	f8 94       	cli
+
+000004be <__stop_program>:
+ 4be:	ff cf       	rjmp	.-2      	; 0x4be <__stop_program>
