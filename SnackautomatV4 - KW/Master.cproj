@@ -120,6 +120,9 @@
     </ToolchainSettings>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="lcd_lib_de.h">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="master.c">
       <SubType>compile</SubType>
     </Compile>

@@ -14,6 +14,8 @@
 #include <stdbool.h>			// Bibliothek fuer Bit-Variable
 #include <avr/interrupt.h>      // Definition von Interrupts
 #include <util/delay.h>			// Definition von Delays (Wartezeiten)
+#include <stdio.h>
+#include "lcd_lib_de.h"
 
 // Makros
 #define SET_BIT(BYTE, BIT)  ((BYTE) |=  (1 << (BIT))) // Bit Zustand in Byte setzen
@@ -84,6 +86,8 @@ uint8_t product = 0;		// gewaehltes Produkt 1..5 (0 = keins)
 #define MODE_RUECKGELD  3   // Mode 3: Rückgeld (Greedy)
 #define MODE_AUSGABE    4   // Mode 4: Produktausgabe
 
+#define MODE_TEST_AUSWAHL 5	// Mode 5: Testen ob SPI Befehlübertragung funktioniert
+
 // ================================ Algemeine Funktionen ===============================================================================
 void init(void);
 void initTimer(void);
@@ -102,6 +106,7 @@ void MotorSelection(void);					// Auswahl des anzusprechenden Motors
 void SPI_MasterInit();						// Initialisierung der master seite und  
 uint8_t SPI_masterTransmit(uint8_t cData);
 void SPI_sendString(char* str);
+void SPI_sendCommandParameter(const char* commmand, const char* parameter);
 // ================================ Produkttabelle ======================================================================================
 const char ProductNames [PRODUCT_AMOUNT][8] = {"Haribo","Hanuta","Riegel","Cola","RedBull"};
 uint16_t ProductPrices [PRODUCT_AMOUNT] = {80,120,150,200,250};
@@ -179,7 +184,7 @@ int main(void)
 						geldTimer--;									// 10ms weniger Restzeit
 					}
 				break;
-				//================ Rückgledausgabe ================
+				//================ Rückgeldausgabe ================
 				case(MODE_RUECKGELD):
 					if (wartezeit > 0){
 						wartezeit--;				// Rueckgeld 2s anzeigen lassen
@@ -204,6 +209,14 @@ int main(void)
 				break;
 				//================ default ================
 				default: mode = MODE_IDLE;	break;
+				//================ Test ===================
+				case(MODE_TEST_AUSWAHL):
+					product = 1;
+					SPI_sendCommandParameter("2","1") //Produkt Haribo sollte auf dem Display erscheinen
+				if(button_new != '\0'){
+					mode = MODE_AUSWAHL;
+				}
+				break;
 			
 			}
 		}
@@ -357,4 +370,11 @@ void SPI_sendString(char *str){
 	
 	_delay_us(10);
 	PORTB |= (1<<SS_PIN);		// Slave abwaehlen (SS HIGH)
-	}
+}
+
+void SPI_sendCommandParameter(const char *command, const char *parameter)
+{
+	char msg[16];
+	snprintf(msg, sizeof(msg), "%s:%s", command, parameter);
+	SPI_sendString(msg);      // z.B. "1:3\0"
+}

@@ -13,21 +13,21 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   CONTENTS, READONLY
   4 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  000005bc  2**2
                   CONTENTS, READONLY
-  5 .debug_aranges 00000098  00000000  00000000  000005f8  2**0
+  5 .debug_aranges 000000e0  00000000  00000000  000005f8  2**0
                   CONTENTS, READONLY, DEBUGGING
-  6 .debug_info   00000ce5  00000000  00000000  00000690  2**0
+  6 .debug_info   00001389  00000000  00000000  000006d8  2**0
                   CONTENTS, READONLY, DEBUGGING
-  7 .debug_abbrev 000007fd  00000000  00000000  00001375  2**0
+  7 .debug_abbrev 000008c7  00000000  00000000  00001a61  2**0
                   CONTENTS, READONLY, DEBUGGING
-  8 .debug_line   000006bf  00000000  00000000  00001b72  2**0
+  8 .debug_line   0000096d  00000000  00000000  00002328  2**0
                   CONTENTS, READONLY, DEBUGGING
-  9 .debug_frame  00000140  00000000  00000000  00002234  2**2
+  9 .debug_frame  0000020c  00000000  00000000  00002c98  2**2
                   CONTENTS, READONLY, DEBUGGING
- 10 .debug_str    000005e0  00000000  00000000  00002374  2**0
+ 10 .debug_str    000006b3  00000000  00000000  00002ea4  2**0
                   CONTENTS, READONLY, DEBUGGING
- 11 .debug_loc    0000035a  00000000  00000000  00002954  2**0
+ 11 .debug_loc    00000a6a  00000000  00000000  00003557  2**0
                   CONTENTS, READONLY, DEBUGGING
- 12 .debug_ranges 00000088  00000000  00000000  00002cae  2**0
+ 12 .debug_ranges 000000d0  00000000  00000000  00003fc1  2**0
                   CONTENTS, READONLY, DEBUGGING
 
 Disassembly of section .text:
@@ -304,7 +304,7 @@ void MotorSelection(void){
  1f4:	80 e0       	ldi	r24, 0x00	; 0
  1f6:	08 95       	ret
 
-000001f8 <NumpadSelection>:
+000001f8 <NumpadStockDecrease>:
  1f8:	80 91 36 01 	lds	r24, 0x0136	; 0x800136 <__data_end>
  1fc:	88 23       	and	r24, r24
  1fe:	69 f0       	breq	.+26     	; 0x21a <__EEPROM_REGION_LENGTH__+0x1a>
@@ -659,8 +659,8 @@ int main(void)
  44c:	57 cf       	rjmp	.-338    	; 0x2fc <main+0x6>
 					}
 					else {
-						NumpadSelection();			// Bestand -1
- 44e:	d4 de       	rcall	.-600    	; 0x1f8 <NumpadSelection>
+						NumpadStockDecrease();		// Bestand -1
+ 44e:	d4 de       	rcall	.-600    	; 0x1f8 <NumpadStockDecrease>
 						MotorSelection();			// spaeter: Motor fuer ProductPos ansteuern
 						wartezeit = ANZEIGE_ZEIT;
  450:	88 ec       	ldi	r24, 0xC8	; 200

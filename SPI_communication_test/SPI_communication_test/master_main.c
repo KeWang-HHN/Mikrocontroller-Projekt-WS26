@@ -22,7 +22,8 @@
 void SPI_MasterInit();
 uint8_t SPI_masterTransmit(uint8_t cData);
 void SPI_sendString(char* str);
-void counterDisplay();
+
+void counterDisplay();		//wird das benutzt?
 
 
 int main(void)

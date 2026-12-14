@@ -15,6 +15,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include <stdio.h>
 #include "lcd_lib_de.h"
 
 #define BUFF_SIZE 16
@@ -26,13 +27,14 @@ volatile uint8_t rx_index = 0;
 volatile uint8_t msg_ready = 0;
 void initDisplay();
 void DisplayIdle();
+void befehlAusfuehren(uint8_t cmd, uint16_t wert);
 void DisplayShowProductPrice(uint16_t ProductPrice);
 void DisplayShowCash(uint16_t RemaningAmount);
 
-void showProduct();
-void showProductPrice();
-void bringProduct();
-void showCash();
+void showProduct(uint16_t wert);
+void showProductPrice(uint16_t wert);
+void bringProduct(uint16_t wert);
+void showCash(uint16_t wert);
 int readInput();
 
 // ================================ Produkttabelle ======================================================================================
@@ -79,6 +81,18 @@ int main(void){
 		if(msg_ready)
 		{
 			cli();
+			strcpy(text, (const char*(rx_buffer);
+			msg_ready = 0;
+			sei();
+			
+			char *sep = strchr(text, ':');
+			if (sep != NULL) {
+				*sep = '\0';
+				uint8_t cmd = (uint8_t)atoi(text);
+				uint16_t wert = (uint16_t)atoi(sep + 1);
+				befehlAusfuehren(cmd, wert);
+			}
+			/*cli();
 			strcpy(text,(const char*)rx_buffer);
 			msg_ready = 0;
 			sei();
@@ -100,7 +114,7 @@ int main(void){
 				case (4):
 					showCash();
 					break;
-			}
+			}*/
 		}
 	}
 }
@@ -123,6 +137,17 @@ void DisplayIdle(){
 	lcd_putstr("=====Auswahl====");		// Ausgabe Festtext: 16 Zeichen
 }
 
+void befehlAusfuehren(uint8_t cmd, uint16_t wert)
+{
+	switch (cmd)
+	{
+		case 1:  DisplayIdle();   break;
+		case 2:  showProduct(wert);  break;
+		case 3:  bringProduct(wert); break;
+		case 4:  showCash(wert); break;
+	}
+}
+
 void DisplayShowProductPrice(uint16_t ProductPrice){
 	uint16_t euro = ProductPrice / 100;					// Preis des Produkts aus Cent in Euro umrechnen
 	uint16_t cents = ProductPrice % 100;				// Preis des Produkts aus Cent in Cent berechnen
@@ -138,7 +163,7 @@ void DisplayBringProduct(uint16_t Product)
 {
 	char buf[16];
 	uint8_t i = 2;
-	snprintf(buf, sizeof(buf), "%u,%u", (unsigned)ProdutPos[i][0], (unsigned)ProductPos[i][1]);
+	snprintf(buf, sizeof(buf), "%u,%u", (unsigned)ProductPos[i][0], (unsigned)ProductPos[i][1]);
 	lcd_gotoxy(0,0);
 	lcd_putstr("gewählte Produktposition");
 	lcd_gotoxy(1,0);
@@ -157,9 +182,9 @@ void DisplayShowCash(uint16_t RemaningAmount){
 	lcd_putstr(buffer);					// Ausgabe Festtext: 16 Zeichen
 }
 
-void showProduct()
+void showProduct(uint16_t wert)
 {
-	int ProductNR = readInput();
+	int ProductNR = wert;
 	
 	lcd_select(PIN_EN1);
 	lcd_clearDisplay();
@@ -169,26 +194,26 @@ void showProduct()
 	
 }
 
-void showProductPrice()
+void showProductPrice(uint16_t wert)
 {
-	int ProductNR = readInput();
+	int ProductNR = wert;
 	
 	lcd_select(PIN_EN1);
 	DisplayShowProductPrice(ProductPrices[ProductNR]);
 }
 
-void bringProduct()
+void bringProduct(uint16_t wert)
 {
-	int ProductNR = readInput();
+	int ProductNR = wert;
 	
 	lcd_select(PIN_EN2);
 	DisplayBringProduct(ProductNR);
 	
 }
 
-void showCash()
+void showCash(uint16_t wert)
 {
-	int CashReturn = readInput();
+	int CashReturn = wert;
 	
 	lcd_select(PIN_EN1);
 	DisplayShowCash(CashReturn);
