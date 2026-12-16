@@ -81,7 +81,7 @@ int main(void){
 		if(msg_ready)
 		{
 			cli();
-			strcpy(text, (const char*(rx_buffer);
+			strcpy(text, const char*(rx_buffer));
 			msg_ready = 0;
 			sei();
 			

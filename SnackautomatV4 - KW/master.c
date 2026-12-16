@@ -212,7 +212,7 @@ int main(void)
 				//================ Test ===================
 				case(MODE_TEST_AUSWAHL):
 					product = 1;
-					SPI_sendCommandParameter("2","1") //Produkt Haribo sollte auf dem Display erscheinen
+					SPI_sendCommandParameter("2","1"); //Produkt Haribo sollte auf dem Display erscheinen
 				if(button_new != '\0'){
 					mode = MODE_AUSWAHL;
 				}
