@@ -81,7 +81,7 @@ int main(void){
 		if(msg_ready)
 		{
 			cli();
-			strcpy(text, const char*(rx_buffer));
+			strncpy(text, const char*(rx_buffer), n);	//Anzahl an n Zeichen begrenzen
 			msg_ready = 0;
 			sei();
 			
