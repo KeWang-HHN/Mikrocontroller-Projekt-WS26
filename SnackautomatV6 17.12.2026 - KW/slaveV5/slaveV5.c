@@ -19,7 +19,6 @@
 #include "lcd_lib_de.h"
 
 #define BUFF_SIZE 16
-#define LETTERSLIMIT 4
 
 int COMMAND_NR = 0;
 
@@ -82,7 +81,7 @@ int main(void){
 		if(msg_ready)
 		{
 			cli();
-			strncpy(text, const char*(rx_buffer), LETTERSLIMIT);
+			strncpy(text, (const char*)rx_buffer, BUFF_SIZE - 1);
 			msg_ready = 0;
 			sei();
 			
@@ -163,7 +162,7 @@ void DisplayShowProductPrice(uint16_t ProductPrice){
 void DisplayBringProduct(uint16_t Product)
 {
 	char buf[16];
-	uint8_t i = 2;
+	uint8_t i = Product;
 	snprintf(buf, sizeof(buf), "%u,%u", (unsigned)ProductPos[i][0], (unsigned)ProductPos[i][1]);
 	lcd_gotoxy(0,0);
 	lcd_putstr("gewählte Produktposition");

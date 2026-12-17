@@ -15,7 +15,6 @@
 #include <avr/interrupt.h>      // Definition von Interrupts
 #include <util/delay.h>			// Definition von Delays (Wartezeiten)
 #include <stdio.h>
-#include "lcd_lib_de.h"
 
 // Makros
 #define SET_BIT(BYTE, BIT)  ((BYTE) |=  (1 << (BIT))) // Bit Zustand in Byte setzen
@@ -116,7 +115,8 @@ uint8_t ProductStock[PRODUCT_AMOUNT] = {3,2,5,2,7};
 int main(void)
 {
 	init();	
-	mode = MODE_IDLE;
+	//mode = MODE_IDLE;
+	mode = MODE_TEST_AUSWAHL;
 	while (1){
 		if(takt10ms == true){
 			takt10ms = false;	
@@ -207,17 +207,16 @@ int main(void)
 					mode = MODE_IDLE;
 				}				
 				break;
-				//================ default ================
-				default: mode = MODE_IDLE;	break;
 				//================ Test ===================
 				case(MODE_TEST_AUSWAHL):
-					product = 1;
-					SPI_sendCommandParameter("2","1") //Produkt Haribo sollte auf dem Display erscheinen
-				if(button_new != '\0'){
-					mode = MODE_AUSWAHL;
-				}
+				product = 1;
+				_delay_ms(5000);
+				SPI_sendCommandParameter("2","1"); //Produkt Hanuta sollte auf dem Display erscheinen
+				mode = MODE_AUSWAHL;
+				
 				break;
-			
+				//================ default ================
+				default: mode = MODE_IDLE;	break;
 			}
 		}
 	}
