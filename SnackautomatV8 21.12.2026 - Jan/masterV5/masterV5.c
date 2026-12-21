@@ -36,7 +36,7 @@
 #define COIN_200 200
 
 #define PRODUCT_AMOUNT 5				// Anzahl der Produkte
-#define ANZEIGE_ZEIT 200				// 200 x 10ms = 2s
+#define ANZEIGE_ZEIT 300				// 200 x 10ms = 2s
 
 // ================================ Globale variablen ===============================================================================
 unsigned char vorteiler   = VORTEILER_WERT;   // Zaehlvariable Vorteiler
@@ -54,6 +54,7 @@ uint8_t rueckgeldAnzahl[PRODUCT_AMOUNT] = {0,0,0,0,0};									// wie viele Muen
 
 uint8_t eingabeCode = 0;
 uint8_t anzahlZiffern = 0;
+uint16_t eingabeTimer = 0;
 
 bool lastButtonState[PRODUCT_AMOUNT] = {false, false, false, false, false};				// false = nicht gedrückt 
 
@@ -153,16 +154,28 @@ int main(void)
 				
 				//================ Produktauswahl/ Preisanzeige ================================================================================
 				case(MODE_AUSWAHL):
-				if(auswahlCheck != true){
-					auswahlCheck = true;
-				}
-					if (button_new >= '0' && button_new <= '9' && anzahlZiffern < 2){
+				
+					if(auswahlCheck != true)
+					{
+						auswahlCheck = true;
+					}
+					if (button_new >= '0' && button_new <= '9' && anzahlZiffern < 2)
+					{
 						eingabeCode = eingabeCode * 10 + (button_new - '0');	// 1 -> 1, dann 2 -> 12
 						SPI_sendCommandParameter("2",eingabeCode);			// 
 						anzahlZiffern++;
-						if (anzahlZiffern == 2){
+						
+						if(anzahlZiffern == 1)
+						{
+							eingabeTimer = ANZEIGE_ZEIT;	// 2s-Countdown starten
+						}
+						
+						if (anzahlZiffern == 2)
+						{
+							eingabeTimer = 0;				// 2s-Countdown stoppt
 							product = NumpadProduktSuchen(eingabeCode);		// 0 = gibt es nicht
-							if (product == 0){							// ungueltig -> neu eingeben
+							if (product == 0)
+							{							// ungueltig -> neu eingeben
 								eingabeCode = 0;
 								anzahlZiffern = 0;
 							}
@@ -179,6 +192,18 @@ int main(void)
 						product = 0;
 						auswahlCheck = false;
 						mode = MODE_IDLE;
+					}
+					
+					if(eingabeTimer > 0)
+					{
+						eingabeTimer--;
+						if(eingabeTimer == 0 && anzahlZiffern == 1)
+						{
+							eingabeCode = 0;
+							anzahlZiffern = 0;
+							product = 0;
+							SPI_sendCommandParameter("1", 0);	//Display zurück auf Hauptmenü
+						}
 					}
 				break;
 				
@@ -346,7 +371,7 @@ char NumpadReadInput(void){
 
 uint8_t NumpadProduktSuchen(uint8_t eingabeCode){
 	for (uint8_t i = 0; i < PRODUCT_AMOUNT; i++){
-		uint8_t posCode = ProductPos[i][1] * 10 + ProductPos[i][0];	// Spalte*10 + Zeile
+		uint8_t posCode = ProductPos[i][0] * 10 + ProductPos[i][1];	// erste Ziffer*10 + zweite Ziffer
 		if (posCode == eingabeCode && ProductStock[i] > 0){
 			return i + 1;		// Produktnummer 1..5
 		}

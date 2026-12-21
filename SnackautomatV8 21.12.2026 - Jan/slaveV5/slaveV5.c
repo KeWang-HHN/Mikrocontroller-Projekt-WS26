@@ -30,6 +30,7 @@ void DisplayIdle();
 void befehlAusfuehren(uint8_t cmd, uint16_t wert);
 void DisplayShowProductPrice(uint16_t ProductPrice);
 void DisplayShowCash(uint16_t RemaningAmount);
+void clearDisplay(uint16_t display);
 
 void showButtonPress(uint16_t wert);
 void showProduct(uint16_t wert);
@@ -93,29 +94,6 @@ int main(void){
 				uint16_t wert = (uint16_t)atoi(sep + 1);
 				befehlAusfuehren(cmd, wert);
 			}
-			/*cli();
-			strcpy(text,(const char*)rx_buffer);
-			msg_ready = 0;
-			sei();
-			COMMAND_NR = atoi(text);
-			switch (COMMAND_NR)
-			{
-				case (1):
-					DisplayIdle();
-					break;
-				
-				case (2):
-					showProduct();
-					break;
-				
-				case(3):
-					bringProduct();
-					break;
-					
-				case (4):
-					showCash();
-					break;
-			}*/
 		}
 	}
 }
@@ -148,6 +126,7 @@ void befehlAusfuehren(uint8_t cmd, uint16_t wert)
 		case 4:  showCash(wert); break;
 		//case 5:  showChange(wert); break;			// <------------------------------------        HIER FEHLT EINE FUNKTION
 		case 6:  bringProduct(wert); break;
+		case 7:	clearDisplay(wert); break;
 	}
 }
 void showButtonPress(uint16_t wert)
@@ -194,15 +173,25 @@ void DisplayShowCash(uint16_t RemaningAmount){
 	lcd_putstr(buffer);					// Ausgabe Festtext: 16 Zeichen
 }
 
+void clearDisplay(uint16_t display)
+{
+	lcd_select(display);
+	lcd_clearDisplay();
+}
+
 void showProduct(uint16_t wert)
 {
 	int ProductNR = wert;
+	char ProductNR_c[16];
+	sprintf(ProductNR_c, "%d", wert);
 	
 	lcd_select(PIN_EN1);
 	lcd_clearDisplay();
 	_delay_us(2000);
 	lcd_gotoxy(0,0);
 	lcd_putstr((char*)ProductNames[ProductNR]);
+	lcd_gotoxy(1,0);
+	lcd_putstr(ProductNR_c);
 	
 }
 
@@ -230,17 +219,3 @@ void showCash(uint16_t wert)
 	lcd_select(PIN_EN1);
 	DisplayShowCash(CashReturn);
 }
-
-/*int readInput()
-{
-	char MasterInput[BUFF_SIZE];
-	if(msg_ready)
-	{
-		cli();
-		strcpy(MasterInput,(const char*)rx_buffer);
-		msg_ready = 0;
-		sei();
-		int Input = atoi(MasterInput);
-		return Input;
-	}
-}*/
