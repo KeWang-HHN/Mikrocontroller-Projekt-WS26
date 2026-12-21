@@ -178,6 +178,7 @@ int main(void)
 					else if (button_new == '*'){					// abbrechen
 						product = 0;
 						auswahlCheck = false;
+						SPI_sendCommandParameter("1", 0);
 						mode = MODE_IDLE;
 					}
 				break;
