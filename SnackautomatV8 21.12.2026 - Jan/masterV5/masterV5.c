@@ -180,6 +180,8 @@ int main(void)
 								anzahlZiffern = 0;
 							}
 							else SPI_sendCommandParameter("3", product - 1);
+							_delay_ms(1000);	// Produkt anzeigen für 1 Sekunden
+							mode = MODE_GELD;						
 						}
 					}
 					else if (button_new == '#' && product != 0){	// bestaetigen

@@ -4,7 +4,7 @@
 
 <item itemtype="Push" CircId="Push-9" mainComp="false" Show_id="false" Show_Val="false" Pos="224,-112" rotation="0" hflip="1" vflip="1" label="Push-9" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Norm_Close="false" Poles="1" />
 
-<item itemtype="Ground" CircId="Ground-10" mainComp="false" Show_id="false" Show_Val="false" Pos="260,68" rotation="0" hflip="1" vflip="1" label="Ground-10" idLabPos="-16,8" labelrot="0" valLabPos="-16,20" valLabRot="0" />
+<item itemtype="Ground" CircId="Ground-10" mainComp="false" Show_id="false" Show_Val="false" Pos="256,68" rotation="0" hflip="1" vflip="1" label="Ground-10" idLabPos="-16,8" labelrot="0" valLabPos="-16,20" valLabRot="0" />
 
 <item itemtype="Resistor" CircId="Resistor-11" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="176,-112" rotation="0" hflip="1" vflip="1" label="Resistor-11" idLabPos="-16,-24" labelrot="0" valLabPos="-16,6" valLabRot="0" Resistance="100 Ω" />
 
@@ -126,7 +126,7 @@
 
 <item itemtype="Connector" uid="Connector-16" startpinid="Push-19-switch0pinN" endpinid="Node-23-1" pointList="240,36,260,36" />
 
-<item itemtype="Connector" uid="Connector-17" startpinid="Ground-10-Gnd" endpinid="Node-23-0" pointList="260,52,260,36" />
+<item itemtype="Connector" uid="Connector-17" startpinid="Ground-10-Gnd" endpinid="Node-23-0" pointList="256,52,256,36,260,36" />
 
 <item itemtype="Connector" uid="Connector-18" startpinid="Node-23-2" endpinid="Node-22-0" pointList="260,36,260,0" />
 
@@ -153,8 +153,6 @@
 <item itemtype="Connector" uid="Connector-163" startpinid="mega88-27-PORTD2" endpinid="KeyPad-48-Pin5" pointList="-56,32,-140,32,-140,52" />
 
 <item itemtype="Connector" uid="Connector-164" startpinid="mega88-27-PORTD1" endpinid="KeyPad-48-Pin4" pointList="-56,24,-156,24,-156,52" />
-
-<item itemtype="Connector" uid="Connector-165" startpinid="KeyPad-48-Pin0" endpinid="mega88-27-PORTD4" pointList="-108,68,-108,48,-56,48" />
 
 <item itemtype="Connector" uid="Connector-166" startpinid="KeyPad-48-Pin1" endpinid="mega88-27-PORTD5" pointList="-108,84,-100,84,-100,88,-56,88" />
 
@@ -229,5 +227,7 @@
 <item itemtype="Connector" uid="Connector-242" startpinid="Hd44780-82-PinRS" endpinid="Tunnel-94-pin" pointList="-96,-252,-96,-248" />
 
 <item itemtype="Connector" uid="Connector-243" startpinid="Tunnel-98-pin" endpinid="mega88-5-PORTD1" pointList="-192,-120,-188,-120" />
+
+<item itemtype="Connector" uid="Connector-165" startpinid="KeyPad-48-Pin0" endpinid="mega88-27-PORTD4" pointList="-108,68,-108,48,-56,48" />
 
 </circuit>

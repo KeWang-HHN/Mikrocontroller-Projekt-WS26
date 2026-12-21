@@ -278,7 +278,7 @@ END GROUP
 .rela.plt
  *(.rela.plt)
 
-.text           0x00000000      0xc8c
+.text           0x00000000      0xcb2
  *(.vectors)
  .vectors       0x00000000       0x34 C:/Program Files (x86)/Atmel/Studio/7.0/Packs/atmel/ATmega_DFP/1.7.374/gcc/dev/atmega88/avr4/crtatmega88.o
                 0x00000000                __vector_default
@@ -402,40 +402,40 @@ END GROUP
  .text.SPI_sendCommandParameter
                 0x00000338       0x5e masterV5.o
                 0x00000338                SPI_sendCommandParameter
- .text.main     0x00000396      0x2fe masterV5.o
+ .text.main     0x00000396      0x324 masterV5.o
                 0x00000396                main
  .text.libgcc.div
-                0x00000694       0x28 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr4\libgcc.a(_udivmodhi4.o)
-                0x00000694                __udivmodhi4
+                0x000006ba       0x28 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr4\libgcc.a(_udivmodhi4.o)
+                0x000006ba                __udivmodhi4
  .text.avr-libc
-                0x000006bc       0x5a c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr4\libc.a(snprintf.o)
-                0x000006bc                snprintf
+                0x000006e2       0x5a c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr4\libc.a(snprintf.o)
+                0x000006e2                snprintf
  .text.avr-libc
-                0x00000716      0x3a4 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr4\libc.a(vfprintf_std.o)
-                0x00000716                vfprintf
+                0x0000073c      0x3a4 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr4\libc.a(vfprintf_std.o)
+                0x0000073c                vfprintf
  .text.avr-libc
-                0x00000aba       0x16 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr4\libc.a(strnlen_P.o)
-                0x00000aba                strnlen_P
+                0x00000ae0       0x16 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr4\libc.a(strnlen_P.o)
+                0x00000ae0                strnlen_P
  .text.avr-libc
-                0x00000ad0       0x16 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr4\libc.a(strnlen.o)
-                0x00000ad0                strnlen
+                0x00000af6       0x16 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr4\libc.a(strnlen.o)
+                0x00000af6                strnlen
  .text.avr-libc
-                0x00000ae6       0x78 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr4\libc.a(fputc.o)
-                0x00000ae6                fputc
+                0x00000b0c       0x78 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr4\libc.a(fputc.o)
+                0x00000b0c                fputc
  .text.avr-libc
-                0x00000b5e       0xbc c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr4\libc.a(ultoa_invert.o)
-                0x00000b5e                __ultoa_invert
+                0x00000b84       0xbc c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr4\libc.a(ultoa_invert.o)
+                0x00000b84                __ultoa_invert
  .text.libgcc.prologue
-                0x00000c1a       0x38 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr4\libgcc.a(_prologue.o)
-                0x00000c1a                __prologue_saves__
+                0x00000c40       0x38 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr4\libgcc.a(_prologue.o)
+                0x00000c40                __prologue_saves__
  .text.libgcc.prologue
-                0x00000c52       0x36 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr4\libgcc.a(_epilogue.o)
-                0x00000c52                __epilogue_restores__
-                0x00000c88                . = ALIGN (0x2)
+                0x00000c78       0x36 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr4\libgcc.a(_epilogue.o)
+                0x00000c78                __epilogue_restores__
+                0x00000cae                . = ALIGN (0x2)
  *(.fini9)
- .fini9         0x00000c88        0x0 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr4\libgcc.a(_exit.o)
-                0x00000c88                _exit
-                0x00000c88                exit
+ .fini9         0x00000cae        0x0 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr4\libgcc.a(_exit.o)
+                0x00000cae                _exit
+                0x00000cae                exit
  *(.fini9)
  *(.fini8)
  *(.fini8)
@@ -454,11 +454,11 @@ END GROUP
  *(.fini1)
  *(.fini1)
  *(.fini0)
- .fini0         0x00000c88        0x4 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr4\libgcc.a(_exit.o)
+ .fini0         0x00000cae        0x4 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr4\libgcc.a(_exit.o)
  *(.fini0)
-                0x00000c8c                _etext = .
+                0x00000cb2                _etext = .
 
-.data           0x00800100       0x44 load address 0x00000c8c
+.data           0x00800100       0x44 load address 0x00000cb2
                 0x00800100                PROVIDE (__data_start, .)
  *(.data)
  *(.data*)
@@ -553,8 +553,8 @@ END GROUP
                 0x00800162                takt100ms
                 0x00800163                timertick
                 0x00800164                PROVIDE (__bss_end, .)
-                0x00000c8c                __data_load_start = LOADADDR (.data)
-                0x00000cd0                __data_load_end = (__data_load_start + SIZEOF (.data))
+                0x00000cb2                __data_load_start = LOADADDR (.data)
+                0x00000cf6                __data_load_end = (__data_load_start + SIZEOF (.data))
 
 .noinit         0x00800164        0x0
                 [!provide]                PROVIDE (__noinit_start, .)
@@ -637,20 +637,20 @@ END GROUP
 .debug_pubnames
  *(.debug_pubnames)
 
-.debug_info     0x00000000      0xf54
+.debug_info     0x00000000      0xfb3
  *(.debug_info .gnu.linkonce.wi.*)
  .debug_info    0x00000000      0x5f4 C:/Program Files (x86)/Atmel/Studio/7.0/Packs/atmel/ATmega_DFP/1.7.374/gcc/dev/atmega88/avr4/crtatmega88.o
- .debug_info    0x000005f4      0x960 masterV5.o
+ .debug_info    0x000005f4      0x9bf masterV5.o
 
-.debug_abbrev   0x00000000      0x826
+.debug_abbrev   0x00000000      0x837
  *(.debug_abbrev)
  .debug_abbrev  0x00000000      0x5a2 C:/Program Files (x86)/Atmel/Studio/7.0/Packs/atmel/ATmega_DFP/1.7.374/gcc/dev/atmega88/avr4/crtatmega88.o
- .debug_abbrev  0x000005a2      0x284 masterV5.o
+ .debug_abbrev  0x000005a2      0x295 masterV5.o
 
-.debug_line     0x00000000      0x7f5
+.debug_line     0x00000000      0x80b
  *(.debug_line .debug_line.* .debug_line_end)
  .debug_line    0x00000000      0x134 C:/Program Files (x86)/Atmel/Studio/7.0/Packs/atmel/ATmega_DFP/1.7.374/gcc/dev/atmega88/avr4/crtatmega88.o
- .debug_line    0x00000134      0x6c1 masterV5.o
+ .debug_line    0x00000134      0x6d7 masterV5.o
 
 .debug_frame    0x00000000      0x14c
  *(.debug_frame)
@@ -662,9 +662,9 @@ END GROUP
  .debug_str     0x00000208      0x474 masterV5.o
                                 0x4b4 (size before relaxing)
 
-.debug_loc      0x00000000      0x48e
+.debug_loc      0x00000000      0x4d6
  *(.debug_loc)
- .debug_loc     0x00000000      0x48e masterV5.o
+ .debug_loc     0x00000000      0x4d6 masterV5.o
 
 .debug_macinfo
  *(.debug_macinfo)
