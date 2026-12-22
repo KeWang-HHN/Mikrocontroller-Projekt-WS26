@@ -167,7 +167,7 @@ void DisplayShowCash(uint16_t RemaningAmount){
 	
 	char buffer[17];									// Definieren eines Char arrays mit 16 stellen
 	
-	sprintf(buffer, "Rest: %d,02f EUR", euro,cents);	// %d -> Betrag in Euro %02d -> Betrag in Cent in format 5cent -> 05
+	snprintf(buffer, sizeof(buffer), "Rest: %u,%02u EUR", euro, cents);
 	lcd_clearline(1);
 	lcd_gotoxy(1,0);					// Cursor auf 2. Zeile, 1. Zeichen
 	lcd_putstr(buffer);					// Ausgabe Festtext: 16 Zeichen

@@ -179,9 +179,15 @@ int main(void)
 								eingabeCode = 0;
 								anzahlZiffern = 0;
 							}
-							else SPI_sendCommandParameter("3", product - 1);
-							_delay_ms(1000);	// Produkt anzeigen für 1 Sekunden
-							mode = MODE_GELD;						
+							else {
+								SPI_sendCommandParameter("3", product - 1);
+								_delay_ms(1000);	// Produkt anzeigen fuer 1 Sekunde
+								guthabenCent = 0;			// Bezahlvorgang neu starten
+								auswahlCheck = false;
+								geldCheck = false;
+								geldTimer = GELD_ZEIT;		// 30s-Countdown fuer Geldeinwurf
+								mode = MODE_GELD;
+							}
 						}
 					}
 					else if (button_new == '#' && product != 0){	// bestaetigen
